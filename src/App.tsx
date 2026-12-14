@@ -169,14 +169,15 @@ export default function App() {
 
       <main>
         <Hero />
+        {/* Le vrai produit, juste après la promesse : on montre avant d'expliquer. */}
+        <Reveal>
+          <Showcase />
+        </Reveal>
         <Reveal>
           <ProblemSolution />
         </Reveal>
         <Reveal>
           <Carnets />
-        </Reveal>
-        <Reveal>
-          <Showcase />
         </Reveal>
         <Reveal>
           <Features />

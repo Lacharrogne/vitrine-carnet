@@ -3,7 +3,7 @@ import SectionHeader from './SectionHeader'
 
 const SHOTS = [
   {
-    src: '/shot-recettes.png',
+    src: '/shot-recettes.webp',
     alt: 'Aperçu du Carnet de recettes',
     url: 'recettes.lescarnets.app',
     name: 'Carnet de recettes',
@@ -11,7 +11,7 @@ const SHOTS = [
     accent: 'text-terracotta',
   },
   {
-    src: '/shot-budget.png',
+    src: '/shot-budget.webp',
     alt: 'Aperçu du Carnet de budget',
     url: 'budget.lescarnets.app',
     name: 'Carnet de budget',
@@ -19,7 +19,7 @@ const SHOTS = [
     accent: 'text-sage-deep',
   },
   {
-    src: '/shot-sport.png',
+    src: '/shot-sport.webp',
     alt: 'Aperçu du Carnet de sport',
     url: 'sport.lescarnets.app',
     name: 'Carnet de sport',

@@ -13,6 +13,14 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-14
+
+### La vitrine montre le vrai produit, plus tôt
+
+- **Ce qui change** : les trois aperçus de la section « Un aperçu » sont refaits à partir des démos — budget avec un mois complet et un score de santé, sport avec séances, objectif entamé et prochaine séance, recettes avec les mieux notées. La section remonte juste sous l'en-tête. Images en WebP : 3,3 Mo → 250 Ko.
+- **Pourquoi** : l'ancien aperçu du budget montrait un tableau de bord à moitié vide (« Configuration à 50 % », dépenses à 0,00 €), avec des soldes qui ressemblaient à ceux d'un vrai compte. Et la section n'arrivait qu'après deux sections d'explications.
+- **À savoir** : pour refaire ces aperçus, ouvrir les démos (budget : « Explorer un carnet d'exemple » ; sport : sans connexion), masquer le bandeau « Mode démo », capturer en 1280 px de large ×1,5, convertir en WebP à 1 440 px. Ne jamais capturer un vrai compte.
+
 ## 2026-09-04
 
 ### Les erreurs se consultent depuis la console d'administration
