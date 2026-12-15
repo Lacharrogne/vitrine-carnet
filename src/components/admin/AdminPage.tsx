@@ -17,6 +17,7 @@ import {
   type AdminUser,
 } from '../../lib/admin'
 import ClientErrorsPanel from './ClientErrorsPanel'
+import FeedbackPanel from './FeedbackPanel'
 
 type AdminPageProps = {
   /** E-mail de l'admin connecté (affiché dans l'en-tête). */
@@ -496,6 +497,7 @@ export default function AdminPage({ email }: AdminPageProps) {
           </div>
         </div>
       )}
+      <FeedbackPanel />
       <ClientErrorsPanel />
     </Shell>
   )
