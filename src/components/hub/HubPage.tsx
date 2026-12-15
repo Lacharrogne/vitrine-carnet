@@ -5,6 +5,7 @@ import type { Session } from '@supabase/supabase-js'
 import { BRAND, CARNETS } from '../../config'
 import { CHECKOUT, PRICES, buildCheckoutUrl } from '../../lib/subscription'
 import { useSubscription } from '../../lib/useSubscription'
+import TodayPanel from './TodayPanel'
 import { planGrantsCarnet, type CarnetId } from '../../lib/subscriptionService'
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -133,6 +134,8 @@ export default function HubPage({ session }: HubPageProps) {
             </div>
           ) : null}
         </header>
+
+        <TodayPanel isAccessible={isCarnetAccessible} />
 
         {/* Offre globale mise en avant (sauf si déjà tout débloqué) */}
         {!hasAll ? (

@@ -165,7 +165,10 @@ en conserve le détail et l'historique.
   tables d'un autre carnet : recettes → budget (`/transactions?action=new&…`,
   dépense pré-remplie à valider) et sport → recettes
   (`/recipes?tri=proteines&source=sport`). Le budget ajuste lui-même les
-  soldes : aucun autre carnet n'écrit dans `transactions`.
+  soldes : aucun autre carnet n'écrit dans `transactions`. Budget → sport : la page
+  Abonnements lit `workouts` pour le coût par séance d'un abonnement sportif.
+- **« Aujourd'hui »** — bloc du Hub (`#hub`) qui lit, sans jamais écrire, le
+  menu du jour, la prochaine séance et les dépenses du mois (`src/lib/today.ts`).
 - **Ton** — le Carnet de sport tutoie (ton de coach) ; la vitrine, les
   recettes et le budget vouvoient. Garder cette règle dans tout nouveau texte.
 
