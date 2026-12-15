@@ -13,6 +13,15 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-15
+
+### Avis des utilisateurs : migration 0021 et panneau « Avis reçus »
+
+- **Ce qui change** : la migration `0021_feedback.sql` (écrite et testée en septembre, restée sur une branche) rejoint `main`. La console d'administration gagne un panneau « Avis reçus » : filtre « à traiter / nouveaux / lus / traités », note moyenne, e-mail de contact quand la personne en a laissé un, et boutons pour classer chaque avis.
+- **Pourquoi** : décision prise — une page « Avis » dans chaque carnet. Le suivi d'erreurs dit ce qui plante ; seuls les avis disent ce qui manque ou déçoit.
+- **À savoir** : **la migration 0021 doit être exécutée à la main** dans l'éditeur SQL de Supabase. Tant qu'elle ne l'est pas, le panneau affiche « Impossible de charger les avis » et les pages Avis des carnets ne peuvent rien envoyer. `ARCHITECTURE.md` documente aussi désormais les ponts entre carnets et la règle du ton (le sport tutoie, les autres vouvoient).
+
+
 ## 2026-12-14
 
 ### La vitrine montre le vrai produit, plus tôt

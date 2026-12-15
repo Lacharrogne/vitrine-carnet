@@ -125,3 +125,39 @@ export async function purgeClientErrors(days: number): Promise<number> {
   if (error) throw error
   return (data as number | null) ?? 0
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Avis des utilisateurs (table `feedback`, migration 0021)                  */
+/* -------------------------------------------------------------------------- */
+
+export type FeedbackStatus = 'new' | 'read' | 'done'
+
+export type Feedback = {
+  id: string
+  user_id: string | null
+  app: string
+  kind: 'bug' | 'idea' | 'praise' | 'other'
+  rating: number | null
+  message: string
+  path: string | null
+  contact_email: string | null
+  status: FeedbackStatus
+  created_at: string
+}
+
+/** Derniers avis reçus, les plus récents d'abord (lecture réservée par la RLS). */
+export async function listFeedback(limit = 200): Promise<Feedback[]> {
+  const { data, error } = await client()
+    .from('feedback')
+    .select('id, user_id, app, kind, rating, message, path, contact_email, status, created_at')
+    .order('created_at', { ascending: false })
+    .limit(limit)
+
+  if (error) throw error
+  return (data as Feedback[] | null) ?? []
+}
+
+export async function setFeedbackStatus(id: string, status: FeedbackStatus) {
+  const { error } = await client().from('feedback').update({ status }).eq('id', id)
+  if (error) throw error
+}

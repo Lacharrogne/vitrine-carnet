@@ -61,6 +61,13 @@ Suivi technique :
   Écriture ouverte (une erreur peut survenir avant la connexion), **lecture et
   purge réservées aux administrateurs** : les messages peuvent contenir des
   bribes de données personnelles.
+- **`feedback`** (migration `0021`) — avis envoyés depuis la page « Avis » de
+  chaque carnet : nature (`bug` / `idea` / `praise` / `other`), note 1–5
+  facultative, message, chemin de la page, e-mail de contact facultatif,
+  statut de traitement (`new` / `read` / `done`). Écriture ouverte (anonyme
+  autorisé, jamais au nom d'autrui), chacun relit ses avis, **lecture complète
+  et changement de statut réservés aux administrateurs** (panneau « Avis
+  reçus » de la console).
 
 Fonctions RPC (SECURITY DEFINER, réservées aux admins via `is_admin()`) :
 `grant_comp_access` / `revoke_comp_access` (premium gratuit, `source='comp'`),
@@ -152,6 +159,15 @@ en conserve le détail et l'historique.
 - **Suivi d'erreurs** — les erreurs non rattrapées remontent dans
   `client_errors` (migration `0020`) et se consultent dans la console
   d'administration, messages identiques regroupés.
+- **Avis des utilisateurs** — page « Avis » (`/avis`) dans chaque carnet,
+  stockés dans `feedback` (migration `0021`), triés dans la console.
+- **Ponts entre carnets** — par liens, jamais par écriture croisée dans les
+  tables d'un autre carnet : recettes → budget (`/transactions?action=new&…`,
+  dépense pré-remplie à valider) et sport → recettes
+  (`/recipes?tri=proteines&source=sport`). Le budget ajuste lui-même les
+  soldes : aucun autre carnet n'écrit dans `transactions`.
+- **Ton** — le Carnet de sport tutoie (ton de coach) ; la vitrine, les
+  recettes et le budget vouvoient. Garder cette règle dans tout nouveau texte.
 
 ### À surveiller
 
