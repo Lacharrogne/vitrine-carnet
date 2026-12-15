@@ -15,6 +15,14 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-15
 
+### « Aujourd'hui » : les trois carnets d'un coup d'œil dans le Hub
+
+- **Ce qui change** : en haut de « Mon espace » (`#hub`), un bloc « Aujourd'hui » montre le menu du jour (planning des recettes, liens vers chaque recette), la prochaine séance prévue et le nombre de séances de la semaine, et les dépenses du mois (dont celles du jour), chacun avec un raccourci vers son carnet. Seuls les carnets accessibles (essai ou abonnement) apparaissent.
+- **Pourquoi** : étape 2 du plan « Les Carnets 2027 » — que la suite se vive comme un seul carnet et non trois applis séparées.
+- **À savoir** : **lecture seule** des tables `meal_plan_entries`, `planned_workouts`, `workouts` et `transactions` (RLS : chacun ne lit que ses lignes). Chaque bloc se charge séparément ; s'il échoue, il invite à ouvrir le carnet plutôt que d'afficher un chiffre faux (`src/lib/today.ts`). Le planning des repas est une semaine type (jours, pas dates) : le menu affiché est celui du jour de la semaine.
+
+## 2026-12-15
+
 ### Avis des utilisateurs : migration 0021 et panneau « Avis reçus »
 
 - **Ce qui change** : la migration `0021_feedback.sql` (écrite et testée en septembre, restée sur une branche) rejoint `main`. La console d'administration gagne un panneau « Avis reçus » : filtre « à traiter / nouveaux / lus / traités », note moyenne, e-mail de contact quand la personne en a laissé un, et boutons pour classer chaque avis.
