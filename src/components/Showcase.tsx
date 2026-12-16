@@ -8,7 +8,7 @@ const SHOTS = [
     url: 'recettes.lescarnets.app',
     name: 'Carnet de recettes',
     tagline: 'Vos recettes de famille, le planning et les courses au même endroit.',
-    accent: 'text-terracotta',
+    accent: 'text-terracotta-deep',
   },
   {
     src: '/shot-budget.webp',

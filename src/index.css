@@ -1,64 +1,80 @@
 @import "tailwindcss";
 
 @theme {
-  /* Surfaces "crème" du carnet */
-  --color-cream-50: #fffaf3;
-  --color-cream-100: #fff5ec;
-  --color-cream-200: #fff1e6;
-  --color-cream-300: #f4e8dc;
+  /* Identité « Pop autocollant » des Carnets (2027). Fond Crème #FFF6E9,
+     Encre #22183A (texte, contours, ombres décalées). Une couleur vive par
+     carnet : Tomate (recettes), Pomme (budget), Électrique (sport) ; la
+     vitrine et le Hub ont Bonbon #FF8AC8. Les jetons historiques
+     (terracotta, sage, azure…) sont gardés et remappés. */
 
-  /* Blanc réchauffé */
-  --color-white: #fffcf7;
+  /* Surfaces crème */
+  --color-cream-50: #fff6e9;
+  --color-cream-100: #fff1de;
+  --color-cream-200: #ffebd3;
+  --color-cream-300: #fbe3c6;
 
-  /* Surfaces : papier & bois clair */
-  --color-paper: #fbf6ee;
-  --color-card: #fffcf7;
-  --color-linen: #f4eadb;
-  --color-sand: #ead9c5;
+  /* Cartes blanches nettes sur fond crème */
+  --color-white: #ffffff;
 
-  /* Bois : texte & structure */
-  --color-espresso: #2b1f18;
-  --color-cacao: #4a372c;
-  --color-hazel: #8a6f5c;
-  --color-bark: #e7d7c4;
+  /* Surfaces */
+  --color-paper: #fff6e9;
+  --color-card: #ffffff;
+  --color-linen: #fff1de;
+  --color-sand: #fbe3c6;
 
-  /* Accents */
-  --color-terracotta: #c2683d;
-  --color-terracotta-deep: #a8552f;
-  --color-terracotta-soft: #f3dac8;
-  --color-honey: #d99a4e;
-  --color-honey-soft: #fbe9cb;
-  --color-sage: #7e8a5a;
-  --color-sage-deep: #5f6b41;
-  --color-sage-soft: #e8ebdc;
+  /* Encre : texte & structure (bark = contour autocollant) */
+  --color-espresso: #22183a;
+  --color-cacao: #3f3556;
+  --color-hazel: #5e5474;
+  --color-bark: #22183a;
 
-  /* Bleu pétrole doux — accent du Carnet de sport */
-  --color-azure: #3f6f9e;
-  --color-azure-deep: #2f567c;
-  --color-azure-soft: #dbe6f0;
+  /* Tomate — recettes (fond avec texte encre ; -deep pour du texte) */
+  --color-terracotta: #ff5b3a;
+  --color-terracotta-deep: #c2381b;
+  --color-terracotta-soft: #ffd9cc;
+  /* Soleil */
+  --color-honey: #ffcc33;
+  --color-honey-soft: #fff0bf;
+  /* Pomme — budget */
+  --color-sage: #2bc07e;
+  --color-sage-deep: #1e7a50;
+  --color-sage-soft: #d5f3e4;
+  /* Électrique — sport (texte blanc dessus) */
+  --color-azure: #4361ff;
+  --color-azure-deep: #2a40c2;
+  --color-azure-soft: #dfe5ff;
+  /* Bonbon — vitrine & Hub ; Lilas en accent secondaire */
+  --color-bonbon: #ff8ac8;
+  --color-bonbon-deep: #b3307a;
+  --color-bonbon-soft: #ffe0f1;
+  --color-lilas: #b9a3ff;
 
-  /* Polices */
-  --font-sans: "Mulish", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-display: "Fraunces", "Georgia", "Times New Roman", serif;
-  --font-hand: "Caveat", "Segoe Script", cursive;
+  /* Polices : Fredoka (titres) + Nunito (texte) */
+  --font-sans: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+  --font-hand: "Fredoka", "Nunito", sans-serif;
 
   /* Rayons */
   --radius-card: 1.5rem;
-  --radius-xl: 2rem;
-  --radius-2xl: 2.5rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 1.75rem;
 
-  /* Ombres teintées brun (jamais noires) */
-  --shadow-soft: 0 1px 2px rgba(67, 44, 30, 0.05);
-  --shadow-card:
-    0 2px 4px rgba(67, 44, 30, 0.04), 0 14px 30px -14px rgba(120, 80, 50, 0.18);
-  --shadow-lift:
-    0 6px 12px rgba(67, 44, 30, 0.07), 0 24px 48px -18px rgba(120, 80, 50, 0.26);
+  /* Ombres « autocollant » : contour encre + ombre pleine décalée */
+  --shadow-soft: 0 0 0 1.5px #22183a, 2px 2px 0 0 #22183a;
+  --shadow-card: 0 0 0 1.5px #22183a, 4px 4px 0 0 #22183a;
+  --shadow-lift: 0 0 0 1.5px #22183a, 6px 6px 0 0 #22183a;
+  --shadow-xs: 0 0 0 1.5px #22183a, 1px 1px 0 0 #22183a;
+  --shadow-sm: 0 0 0 1.5px #22183a, 2px 2px 0 0 #22183a;
+  --shadow-md: 0 0 0 1.5px #22183a, 3px 3px 0 0 #22183a;
+  --shadow-lg: 0 0 0 1.5px #22183a, 4px 4px 0 0 #22183a;
+  --shadow-xl: 0 0 0 1.5px #22183a, 5px 5px 0 0 #22183a;
+  --shadow-2xl: 0 0 0 1.5px #22183a, 6px 6px 0 0 #22183a;
 }
 
 :root {
-  color: #2b1f18;
-  background-color: #fbf6ee;
-  font-family: "Mulish", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #22183a;
+  background-color: #fff6e9;
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -67,7 +83,9 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: "Fraunces", "Georgia", "Times New Roman", serif;
+  font-family: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 html {
@@ -85,14 +103,14 @@ body {
   min-width: 320px;
   min-height: 100vh;
 
-  /* Fond chaleureux "chalet" : crème dégradée + lueurs terracotta/miel */
-  background-color: #fbf6ee;
-  background-image:
-    radial-gradient(circle at 10% 8%, rgba(194, 104, 61, 0.09), transparent 28%),
-    radial-gradient(circle at 90% 4%, rgba(217, 154, 78, 0.1), transparent 26%),
-    radial-gradient(circle at 78% 52%, rgba(63, 111, 158, 0.07), transparent 30%),
-    radial-gradient(circle at 50% 100%, rgba(126, 138, 90, 0.08), transparent 40%),
-    linear-gradient(180deg, #fffaf3 0%, #fbf6ee 40%, #f7eedf 100%);
+  /* Fond crème à petits points roses (jamais de dégradé). */
+  background-color: #fff6e9;
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 138, 200, 0.3) 1.5px,
+    transparent 1.6px
+  );
+  background-size: 28px 28px;
   background-attachment: fixed;
 }
 
@@ -120,8 +138,8 @@ body {
 }
 
 ::selection {
-  background-color: #c2683d;
-  color: #fffcf7;
+  background-color: #ffcc33;
+  color: #22183a;
 }
 
 /* Focus clavier visible et cohérent (a11y) */
@@ -207,17 +225,15 @@ summary:focus-visible {
   animation: glow-pulse 8s ease-in-out infinite;
 }
 
-/* Titre en dégradé chaleureux (terracotta → miel) */
+/* Mot mis en avant dans un titre : surligné Soleil façon autocollant
+   (l'ancien dégradé de texte n'existe plus). */
 .text-gradient-warm {
-  background-image: linear-gradient(
-    115deg,
-    #c2683d 0%,
-    #d99a4e 55%,
-    #c2683d 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background-color: #ffcc33;
+  color: #22183a;
+  border-radius: 0.3em;
+  padding: 0 0.18em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 /* Filet décoratif sous un titre */
@@ -232,7 +248,13 @@ summary:focus-visible {
   bottom: -0.35em;
   height: 0.32em;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(217, 154, 78, 0.5), rgba(194, 104, 61, 0.55));
+  background: #ff8ac8;
+}
+
+/* Pas de halo flou décoratif. */
+.rounded-full.blur-2xl,
+.rounded-full.blur-3xl {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

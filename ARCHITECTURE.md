@@ -15,10 +15,18 @@ autonome, déployé sur son propre sous-domaine.
 
 | Dépôt | Rôle | Domaine | Couleur / thème |
 |---|---|---|---|
-| `Carnet-de-recettes` | Recettes, planning, courses | recettes.lescarnets.app | terracotta / clair |
-| `Carnet-de-budget` | Finances personnelles | budget.lescarnets.app | émeraude / clair |
-| `Carnet-de-sport` | Entraînement & progrès | sport.lescarnets.app | azur / **sombre** |
-| `vitrine-carnet` | Vitrine + Hub + admin + **SQL centrales** | lescarnets.app | espresso |
+| `Carnet-de-recettes` | Recettes, planning, courses | recettes.lescarnets.app | Tomate #FF5B3A |
+| `Carnet-de-budget` | Finances personnelles | budget.lescarnets.app | Pomme #2BC07E |
+| `Carnet-de-sport` | Entraînement & progrès | sport.lescarnets.app | Électrique #4361FF |
+| `vitrine-carnet` | Vitrine + Hub + admin + **SQL centrales** | lescarnets.app | Bonbon #FF8AC8 |
+
+**Identité commune « Pop autocollant »** (depuis décembre 2026) : tous les
+carnets sont clairs. Fond Crème #FFF6E9, Encre #22183A pour le texte, les
+contours et les ombres pleines décalées, Soleil #FFCC33 pour les réussites,
+titres Fredoka + texte Nunito, aucun dégradé. Chaque app porte ces valeurs
+dans les jetons `@theme` de son `src/index.css`. La mascotte Chloé (dessin
+vectoriel, une tenue par carnet) signe les logos et apparaît dans l'accueil
+de chaque carnet : `public/chloe-buste.svg` dans chaque dépôt.
 
 **Stack commune** : React 19 · TypeScript · Vite · Tailwind CSS v4 (tokens
 `@theme` par app) · Supabase (Postgres + Auth + Storage) · hébergement Vercel.

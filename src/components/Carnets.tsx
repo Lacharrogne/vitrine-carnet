@@ -19,10 +19,10 @@ const ACCENTS: Record<CarnetAccent, AccentClasses> = {
     glow: 'bg-terracotta/15',
     badge: 'bg-terracotta-soft text-terracotta-deep',
     emoji: 'bg-terracotta-soft',
-    check: 'text-terracotta',
+    check: 'text-terracotta-deep',
     button:
-      'bg-terracotta text-white hover:-translate-y-0.5 hover:bg-terracotta-deep',
-    link: 'text-terracotta-deep hover:text-terracotta',
+      'bg-terracotta text-espresso hover:-translate-y-0.5 hover:bg-terracotta',
+    link: 'text-terracotta-deep hover:text-terracotta-deep',
   },
   sage: {
     ring: 'ring-sage/25 hover:ring-sage/50',
@@ -31,17 +31,17 @@ const ACCENTS: Record<CarnetAccent, AccentClasses> = {
     emoji: 'bg-sage-soft',
     check: 'text-sage-deep',
     button: 'bg-sage-deep text-white hover:-translate-y-0.5 hover:bg-[#4d5836]',
-    link: 'text-sage-deep hover:text-sage',
+    link: 'text-sage-deep hover:text-sage-deep',
   },
   azure: {
     ring: 'ring-azure/25 hover:ring-azure/50',
     glow: 'bg-azure/15',
     badge: 'bg-azure-soft text-azure-deep',
     emoji: 'bg-azure-soft',
-    check: 'text-azure',
+    check: 'text-azure-deep',
     button:
       'bg-azure text-white hover:-translate-y-0.5 hover:bg-azure-deep',
-    link: 'text-azure-deep hover:text-azure',
+    link: 'text-azure-deep hover:text-azure-deep',
   },
   honey: {
     ring: 'ring-honey/30 hover:ring-honey/50',

@@ -61,7 +61,7 @@ export default function Footer() {
                   key={signal.label}
                   className="flex items-center gap-2 text-sm font-semibold text-cacao/80"
                 >
-                  <Icon className="h-4 w-4 text-terracotta" />
+                  <Icon className="h-4 w-4 text-terracotta-deep" />
                   {signal.label}
                 </li>
               )
@@ -72,7 +72,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           {/* Les carnets */}
           <nav>
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-terracotta">
+            <p className="text-xs font-black uppercase tracking-[0.12em] text-terracotta-deep">
               Les carnets
             </p>
 
@@ -84,7 +84,7 @@ export default function Footer() {
                       href={carnet.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-bold text-cacao/80 transition hover:text-terracotta"
+                      className="text-sm font-bold text-cacao/80 transition hover:text-terracotta-deep"
                     >
                       {carnet.name}
                     </a>
@@ -93,7 +93,7 @@ export default function Footer() {
                   <li key={carnet.id}>
                     <a
                       href="#carnets"
-                      className="text-sm font-bold text-cacao/50 transition hover:text-terracotta"
+                      className="text-sm font-bold text-cacao/50 transition hover:text-terracotta-deep"
                     >
                       {carnet.name} (bientôt)
                     </a>
@@ -105,7 +105,7 @@ export default function Footer() {
 
           {/* Découvrir */}
           <nav>
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-terracotta">
+            <p className="text-xs font-black uppercase tracking-[0.12em] text-terracotta-deep">
               Découvrir
             </p>
 
@@ -114,7 +114,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-sm font-bold text-cacao/80 transition hover:text-terracotta"
+                    className="text-sm font-bold text-cacao/80 transition hover:text-terracotta-deep"
                   >
                     {link.label}
                   </a>
@@ -125,7 +125,7 @@ export default function Footer() {
 
           {/* Informations */}
           <nav>
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-terracotta">
+            <p className="text-xs font-black uppercase tracking-[0.12em] text-terracotta-deep">
               Informations
             </p>
 
@@ -134,7 +134,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-sm font-bold text-cacao/80 transition hover:text-terracotta"
+                    className="text-sm font-bold text-cacao/80 transition hover:text-terracotta-deep"
                   >
                     {link.label}
                   </a>

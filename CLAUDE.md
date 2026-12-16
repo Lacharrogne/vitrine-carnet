@@ -52,6 +52,9 @@ possible, et **sans jamais mentionner un nom de modèle d'IA**.
   une erreur ici casse tout l'écosystème.
 - **Sécurité** : toute nouvelle table doit avoir sa **RLS** activée et ses
   politiques. Ne jamais exposer de clé `service_role` côté client.
+- **Identité « Pop autocollant »** : couleurs, polices et ombres passent par
+  les jetons de `src/index.css` (couleur propre : `bonbon`). Texte coloré sur
+  fond clair = variantes `-deep`. Pas de dégradé ni de halo flou.
 - **Aucun dialogue natif** : zéro `window.confirm` / `prompt` / `alert`.
 - **Grilles mobiles** : colonnes définies (`grid-cols-1`…), jamais un `grid` nu.
 - **PWA** : `beforeinstallprompt` se capte au chargement du module

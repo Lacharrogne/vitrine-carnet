@@ -10,7 +10,7 @@ export default function SectionHeader({
   eyebrow,
   title,
   subtitle,
-  eyebrowClassName = 'text-terracotta',
+  eyebrowClassName = 'text-terracotta-deep',
   centered = false,
 }: SectionHeaderProps) {
   return (

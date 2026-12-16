@@ -87,15 +87,22 @@ export default function HubPage({ session }: HubPageProps) {
         </div>
 
         {/* En-tête / statut */}
-        <header className="mt-8 rounded-[2rem] bg-card p-7 shadow-card ring-1 ring-bark sm:p-9">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-terracotta">
+        <header className="relative mt-8 overflow-hidden rounded-[2rem] bg-bonbon p-7 shadow-card sm:p-9">
+          {/* Chloé accueille dans l'espace abonné */}
+          <img
+            src="/chloe-buste.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-2 right-4 h-32 w-auto select-none sm:right-10 sm:h-44"
+          />
+          <p className="inline-flex -rotate-2 rounded-full bg-honey px-3 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-espresso shadow-sm">
             Mon espace
           </p>
-          <h1 className="mt-3 font-display text-3xl font-black text-espresso sm:text-4xl">
+          <h1 className="mt-3 pr-28 font-display text-3xl font-bold text-espresso sm:pr-48 sm:text-4xl">
             Vos carnets
           </h1>
 
-          <p className="mt-3 max-w-2xl text-base leading-7 text-hazel">
+          <p className="mt-3 max-w-2xl pr-28 text-base font-semibold leading-7 text-espresso sm:pr-48">
             {hasAll
               ? 'Votre abonnement complet débloque les trois carnets. Ouvrez celui que vous voulez.'
               : ownsSingle

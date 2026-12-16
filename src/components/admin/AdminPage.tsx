@@ -256,7 +256,7 @@ export default function AdminPage({ email }: AdminPageProps) {
         <StatCard
           label="Revenu / mois"
           value={`${estimatedRevenue.toFixed(2).replace('.', ',')} €`}
-          accent="text-terracotta"
+          accent="text-terracotta-deep"
           hint="Estimation (payants × 5,99 €)"
         />
         <StatCard
@@ -279,7 +279,7 @@ export default function AdminPage({ email }: AdminPageProps) {
         <StatCard
           label="Recettes"
           value={overview?.recipes ?? 0}
-          accent="text-terracotta"
+          accent="text-terracotta-deep"
         />
         <StatCard
           label="Comptes budget"
@@ -515,7 +515,7 @@ function Shell({
       <header className="border-b border-bark bg-card/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.18em] text-terracotta">
+            <p className="text-xs font-black uppercase tracking-[0.18em] text-terracotta-deep">
               Les Carnets · Console
             </p>
             <h1 className="font-display text-xl font-black text-espresso">

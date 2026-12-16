@@ -28,7 +28,7 @@ export default function FounderNote() {
         <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
           {/* Intention */}
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3.5 py-1.5 text-xs font-black uppercase tracking-[0.14em] text-terracotta shadow-soft ring-1 ring-bark">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3.5 py-1.5 text-xs font-black uppercase tracking-[0.14em] text-terracotta-deep shadow-soft ring-1 ring-bark">
               <span className="h-1.5 w-1.5 rounded-full bg-current" />
               Notre intention
             </span>
@@ -45,7 +45,7 @@ export default function FounderNote() {
               d’utiliser soi-même, en famille.&nbsp;»
             </p>
 
-            <p className="mt-5 font-hand text-3xl text-terracotta">
+            <p className="mt-5 font-hand text-3xl text-terracotta-deep">
               L’équipe Les Carnets
             </p>
           </div>

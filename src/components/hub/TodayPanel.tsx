@@ -66,7 +66,7 @@ export default function TodayPanel({ isAccessible }: TodayPanelProps) {
 
   return (
     <section className="mt-6 rounded-[2rem] bg-card p-6 shadow-card ring-1 ring-bark sm:p-8" aria-labelledby="today-title">
-      <p className="text-xs font-black uppercase tracking-[0.2em] text-terracotta">{dateLabel}</p>
+      <p className="text-xs font-black uppercase tracking-[0.2em] text-terracotta-deep">{dateLabel}</p>
       <h2 id="today-title" className="mt-2 font-display text-2xl font-black text-espresso sm:text-3xl">
         Aujourd’hui
       </h2>
