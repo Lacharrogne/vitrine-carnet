@@ -32,7 +32,11 @@ de chaque carnet : `public/chloe-buste.svg` dans chaque dépôt.
 `src/lib/playful.ts` et `src/components/playful/`. Chloé sautille au survol
 (`ChloeBust`) et surgit au-dessus du pied de page (`ChloePeek`). Les emoji
 jaillissent au clic sur tout élément `data-burst="🍓,🧁"`, ou via
-`burstAtCenter()` après un enregistrement. Le réglage « Animations ludiques »
+`burstAtCenter()` après un enregistrement. Pour une vraie réussite (objectif
+atteint, série, palier), `celebrate({ title, message, emojis })` fait surgir
+Chloé en bas de l'écran via `CelebrationHost` (monté une fois dans `main.tsx`) ;
+le choix de ce qui mérite une fête reste dans chaque carnet, en logique pure
+testée. Le réglage « Animations ludiques »
 (clé locale `lescarnets-playful`) est activé par défaut. « Réduire les
 animations » du système coupe tout. Aucun son.
 
