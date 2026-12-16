@@ -121,7 +121,7 @@ export default function HubPage({ session }: HubPageProps) {
               </span>
 
               {isCancelled && subEndsAt ? (
-                <span className="rounded-full bg-honey-soft px-3 py-1.5 text-xs font-black text-[#9a6a26]">
+                <span className="rounded-full bg-honey-soft px-3 py-1.5 text-xs font-black text-honey-deep">
                   Résilié — accès jusqu’au {formatDate(subEndsAt)}
                 </span>
               ) : subRenewsAt ? (
@@ -251,7 +251,7 @@ export default function HubPage({ session }: HubPageProps) {
                       Actif
                     </span>
                   ) : accessible ? (
-                    <span className="rounded-full bg-honey-soft px-3 py-1 text-xs font-black text-[#9a6a26]">
+                    <span className="rounded-full bg-honey-soft px-3 py-1 text-xs font-black text-honey-deep">
                       Inclus dans l’essai
                     </span>
                   ) : (
@@ -282,7 +282,7 @@ export default function HubPage({ session }: HubPageProps) {
                   {accessible ? (
                     <a
                       href={carnet.url ?? '#'}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-espresso px-5 py-3 text-sm font-black text-white transition hover:-translate-y-0.5"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-bonbon shadow-sm px-5 py-3 text-sm font-black text-espresso transition hover:-translate-y-0.5"
                     >
                       Ouvrir <ArrowRight className="h-4 w-4" />
                     </a>

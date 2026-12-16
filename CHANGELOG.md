@@ -15,6 +15,25 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-16
 
+### Chasse aux derniers restes de l'ancienne identité
+
+- **Ce qui change** : la barre de navigation n'est plus translucide ni floutée.
+  C'est désormais un aplat crème (blanc une fois la page défilée), bordé d'encre.
+  Même traitement pour l'en-tête de la console d'administration et
+  l'invitation à installer l'app. Les écrans « Mon espace » et « Console
+  d'administration » (non connecté) montrent Chloé à la place de l'emoji 🔐. Les
+  boutons d'action foncés (se connecter, s'abonner, installer, actions de la
+  console) passent en Bonbon avec un texte encre. Les champs (connexion, console)
+  sont blancs, avec un contour encre de 2 px et un relief au focus, sans halo.
+  Les ocres codés en dur deviennent le nouveau jeton `honey-deep`. Le bouton du
+  Carnet de budget passe en Pomme. L'encadré « Un esprit, plusieurs carnets »
+  reçoit un contour d'autocollant. Les captures de la vitrine
+  (`shot-*.webp`) sont refaites après les retouches des trois carnets.
+- **Pourquoi** : après la refonte, ces détails gardaient l'ancien style
+  (flou, boutons encre, emoji à la place de la mascotte, bruns d'avant).
+- **À savoir** : `--color-honey-deep` (#8a5a00) sert de texte Soleil sur fond
+  clair. Ne jamais mettre de `text-honey` sur fond clair.
+
 ### Nouvelle identité « Pop autocollant » et nouvelle Chloé
 
 - **Ce qui change** : la vitrine et le Hub changent de look, comme les trois

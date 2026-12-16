@@ -122,7 +122,7 @@ export default function AuthModal({
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="vous@exemple.com"
-              className="w-full rounded-2xl border border-bark bg-linen px-4 py-3 text-sm font-semibold text-espresso outline-none transition placeholder:text-hazel/60 focus:border-terracotta focus:ring-4 focus:ring-terracotta/15"
+              className="w-full rounded-2xl border-2 border-bark bg-white px-4 py-3 text-sm font-semibold text-espresso outline-none transition placeholder:text-hazel/60 focus:shadow-md"
             />
           </div>
 
@@ -137,7 +137,7 @@ export default function AuthModal({
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Au moins 6 caractères"
-              className="w-full rounded-2xl border border-bark bg-linen px-4 py-3 text-sm font-semibold text-espresso outline-none transition placeholder:text-hazel/60 focus:border-terracotta focus:ring-4 focus:ring-terracotta/15"
+              className="w-full rounded-2xl border-2 border-bark bg-white px-4 py-3 text-sm font-semibold text-espresso outline-none transition placeholder:text-hazel/60 focus:shadow-md"
             />
           </div>
 

@@ -86,8 +86,13 @@ export default function App() {
     if (!session) {
       return (
         <div className="paper-grain flex min-h-screen items-center justify-center px-5">
-          <div className="max-w-md rounded-2xl border border-bark bg-card p-8 text-center shadow-soft">
-            <p className="text-4xl">🔐</p>
+          <div className="max-w-md rounded-2xl bg-card p-8 text-center shadow-card">
+            <img
+              src="/chloe-buste.svg"
+              alt=""
+              className="mx-auto h-24 w-auto select-none"
+              draggable={false}
+            />
             <h1 className="mt-3 font-display text-2xl font-black text-espresso">
               Mon espace
             </h1>
@@ -97,7 +102,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setAuthMode('login')}
-              className="mt-5 rounded-full bg-espresso px-5 py-2.5 text-sm font-bold text-white transition hover:-translate-y-0.5"
+              className="mt-5 rounded-full bg-bonbon px-5 py-2.5 font-display text-sm font-semibold text-espresso shadow-md transition hover:-translate-y-0.5"
             >
               Se connecter
             </button>
@@ -124,8 +129,13 @@ export default function App() {
     if (!session) {
       return (
         <div className="paper-grain flex min-h-screen items-center justify-center px-5">
-          <div className="max-w-md rounded-2xl border border-bark bg-card p-8 text-center shadow-soft">
-            <p className="text-4xl">🔐</p>
+          <div className="max-w-md rounded-2xl bg-card p-8 text-center shadow-card">
+            <img
+              src="/chloe-buste.svg"
+              alt=""
+              className="mx-auto h-24 w-auto select-none"
+              draggable={false}
+            />
             <h1 className="mt-3 font-display text-2xl font-black text-espresso">
               Console d’administration
             </h1>
@@ -136,7 +146,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setAuthMode('login')}
-              className="mt-5 rounded-full bg-espresso px-5 py-2.5 text-sm font-bold text-white transition hover:-translate-y-0.5"
+              className="mt-5 rounded-full bg-bonbon px-5 py-2.5 font-display text-sm font-semibold text-espresso shadow-md transition hover:-translate-y-0.5"
             >
               Se connecter
             </button>

@@ -51,7 +51,7 @@ function SubBadge({ status, source }: { status: string; source: string }) {
   const isPremium = status === 'active' || status === 'on_trial'
 
   const cls = isComp
-    ? 'bg-honey/20 text-[#8a6a1e]'
+    ? 'bg-honey/20 text-honey-deep'
     : isPremium
       ? 'bg-sage-soft text-sage-deep'
       : 'bg-linen text-hazel'
@@ -228,7 +228,7 @@ export default function AdminPage({ email }: AdminPageProps) {
           </p>
           <a
             href="#top"
-            className="mt-5 inline-flex rounded-full bg-espresso px-5 py-2.5 text-sm font-bold text-white transition hover:-translate-y-0.5"
+            className="mt-5 inline-flex rounded-full bg-bonbon shadow-sm px-5 py-2.5 text-sm font-bold text-espresso transition hover:-translate-y-0.5"
           >
             Retour au site
           </a>
@@ -262,7 +262,7 @@ export default function AdminPage({ email }: AdminPageProps) {
         <StatCard
           label="Accès offerts"
           value={overview?.comp ?? 0}
-          accent="text-[#8a6a1e]"
+          accent="text-honey-deep"
         />
         <StatCard
           label="Nouveaux (7 j)"
@@ -310,7 +310,7 @@ export default function AdminPage({ email }: AdminPageProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Rechercher…"
-            className="w-full max-w-xs rounded-full border border-bark bg-card px-4 py-2 text-sm font-semibold text-espresso outline-none transition focus:ring-2 focus:ring-terracotta/40 sm:w-56"
+            className="w-full max-w-xs rounded-full border border-bark bg-card px-4 py-2 text-sm font-semibold text-espresso outline-none transition focus:ring-2 focus:ring-bark sm:w-56"
           />
           <button
             type="button"
@@ -418,7 +418,7 @@ export default function AdminPage({ email }: AdminPageProps) {
                             isComp ? revokeComp(u.email) : grantComp(u.email),
                           )
                         }
-                        className="rounded-full bg-honey/20 px-3 py-1.5 text-xs font-bold text-[#8a6a1e] transition hover:bg-honey/30 disabled:opacity-50"
+                        className="rounded-full bg-honey/20 px-3 py-1.5 text-xs font-bold text-honey-deep transition hover:bg-honey/30 disabled:opacity-50"
                       >
                         {isComp ? 'Retirer l’offre' : 'Offrir premium'}
                       </button>
@@ -512,7 +512,7 @@ function Shell({
 }) {
   return (
     <div className="paper-grain min-h-screen">
-      <header className="border-b border-bark bg-card/80 backdrop-blur">
+      <header className="border-b-2 border-bark bg-card">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.18em] text-terracotta-deep">
@@ -531,7 +531,7 @@ function Shell({
             )}
             <a
               href="#top"
-              className="rounded-full bg-espresso px-4 py-2 text-sm font-bold text-white transition hover:-translate-y-0.5"
+              className="rounded-full bg-bonbon shadow-sm px-4 py-2 text-sm font-bold text-espresso transition hover:-translate-y-0.5"
             >
               Retour au site
             </a>
