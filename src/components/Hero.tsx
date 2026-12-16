@@ -10,13 +10,6 @@ const ACCENT_DOT: Record<string, string> = {
   honey: 'bg-honey',
 }
 
-const ACCENT_TILE: Record<string, string> = {
-  terracotta: 'bg-terracotta-soft',
-  sage: 'bg-sage-soft',
-  azure: 'bg-azure-soft',
-  honey: 'bg-honey-soft',
-}
-
 const PREVIEW_CARNETS = CARNETS.slice(0, 3)
 
 export default function Hero() {
@@ -26,15 +19,15 @@ export default function Hero() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           {/* ── Texte ── */}
           <div className="reveal flex flex-col">
-            <span className="flex w-fit items-center gap-2 rounded-full bg-terracotta-soft px-4 py-2 text-sm font-bold text-terracotta-deep">
+            <span className="flex w-fit -rotate-2 items-center gap-2 rounded-full bg-honey px-4 py-2 text-sm font-extrabold text-espresso shadow-sm">
               <Sparkles className="h-4 w-4" />
               L’écosystème « Carnet »
             </span>
 
-            <h1 className="mt-5 font-display text-4xl font-black leading-[1.08] text-espresso sm:text-5xl lg:text-[4rem]">
+            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] text-espresso sm:text-5xl lg:text-[4rem]">
               Une vie organisée,
               <br />
-              <span className="underline-hand text-gradient-warm">
+              <span className="text-gradient-warm">
                 carnet après carnet
               </span>
               .
@@ -74,7 +67,7 @@ export default function Hero() {
                 (label) => (
                   <span
                     key={label}
-                    className="flex items-center gap-2 rounded-full bg-white/70 px-3.5 py-1.5 text-sm font-semibold text-cacao shadow-soft ring-1 ring-bark"
+                    className="flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-espresso shadow-soft"
                   >
                     <span className="flex h-4 w-4 items-center justify-center rounded-full bg-sage-soft text-[10px] font-black text-sage-deep">
                       ✓
@@ -87,27 +80,31 @@ export default function Hero() {
           </div>
 
           {/* ── Aperçu de l'écosystème ── */}
-          <div className="reveal relative mx-auto w-full max-w-sm lg:mx-0">
-            <div className="animate-glow pointer-events-none absolute -left-10 -top-10 h-48 w-48 rounded-full bg-terracotta/20 blur-3xl" />
-            <div className="animate-glow pointer-events-none absolute -bottom-10 -right-10 h-48 w-48 rounded-full bg-azure/20 blur-3xl" />
+          <div className="reveal animate-float relative mx-auto w-full max-w-sm pt-32 lg:mx-0">
+            {/* Chloé présente son étagère de carnets */}
+            <img
+              src="/chloe-buste.svg"
+              alt="Chloé, la mascotte des Carnets"
+              className="pointer-events-none absolute left-8 top-0 h-44 w-auto select-none"
+            />
 
-            <div className="absolute -right-3 -top-3 z-10 flex items-center gap-1.5 rounded-full bg-espresso px-3 py-1.5 shadow-lift">
+            <div className="absolute -right-3 top-28 z-20 flex rotate-3 items-center gap-1.5 rounded-full bg-espresso px-3 py-1.5 shadow-lift">
               <Sparkles className="h-3 w-3 text-honey" />
               <span className="text-xs font-black text-white">3 carnets</span>
             </div>
 
-            <div className="animate-float relative rounded-[2rem] bg-linen p-4 shadow-lift ring-1 ring-bark">
+            <div className="relative z-10 rounded-[2rem] bg-bonbon p-4 shadow-lift">
               {/* En-tête mockup */}
               <div className="mb-4 flex items-center justify-between px-1">
                 <div>
-                  <p className="text-xs font-black uppercase tracking-[0.12em] text-terracotta">
+                  <p className="text-xs font-black uppercase tracking-[0.12em] text-espresso">
                     Mon étagère
                   </p>
                   <p className="font-display text-lg font-bold text-espresso">
                     Mes carnets
                   </p>
                 </div>
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-terracotta text-lg font-bold text-white shadow-soft">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-terracotta text-lg font-bold text-espresso shadow-soft">
                   +
                 </div>
               </div>
@@ -117,17 +114,15 @@ export default function Hero() {
                 {PREVIEW_CARNETS.map((carnet, i) => (
                   <div
                     key={carnet.id}
-                    className={`flex items-center gap-3 rounded-xl bg-card p-3 ring-1 ${
-                      i === 0 ? 'ring-terracotta/40' : 'ring-bark'
+                    className={`flex items-center gap-3 rounded-xl bg-card p-3 ${
+                      i === 0 ? 'shadow-md' : 'shadow-xs'
                     }`}
                   >
-                    <div
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-xl ${
-                        ACCENT_TILE[carnet.accent]
-                      }`}
-                    >
-                      {carnet.emoji}
-                    </div>
+                    <img
+                      src={carnet.logo}
+                      alt=""
+                      className="h-11 w-11 shrink-0 object-contain"
+                    />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-bold text-espresso">
                         {carnet.name}
@@ -146,8 +141,8 @@ export default function Hero() {
               </div>
 
               {/* Pied mockup */}
-              <div className="mt-3 rounded-xl bg-honey-soft p-3 ring-1 ring-bark">
-                <p className="mb-2 text-xs font-bold text-hazel">
+              <div className="mt-3 rounded-xl bg-honey p-3 shadow-xs">
+                <p className="mb-2 text-xs font-bold text-espresso">
                   ✨ Essai gratuit, sans carte
                 </p>
                 <p className="text-xs leading-5 text-cacao">

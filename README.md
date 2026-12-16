@@ -28,7 +28,7 @@ l'écosystème (identité, facturation, schémas de chaque carnet) — voir
 ## Stack
 
 - **React 19** + **TypeScript** + **Vite**
-- **Tailwind CSS v4** (tokens « papier premium » — espresso)
+- **Tailwind CSS v4** (tokens « Pop autocollant » — crème, encre, Bonbon)
 - **Supabase** (Auth + Postgres), **lucide-react**
 
 ## Démarrer en local

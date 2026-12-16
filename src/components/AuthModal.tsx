@@ -155,7 +155,7 @@ export default function AuthModal({
                   href="#cgu"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-black text-terracotta underline"
+                  className="font-black text-terracotta-deep underline"
                 >
                   conditions d'utilisation
                 </a>{' '}
@@ -164,7 +164,7 @@ export default function AuthModal({
                   href="#confidentialite"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-black text-terracotta underline"
+                  className="font-black text-terracotta-deep underline"
                 >
                   politique de confidentialité
                 </a>
@@ -192,7 +192,7 @@ export default function AuthModal({
               !IS_SUPABASE_CONFIGURED ||
               (mode === 'signup' && !acceptedTerms)
             }
-            className="w-full rounded-full bg-terracotta px-6 py-3.5 font-bold text-white shadow-soft transition hover:bg-terracotta-deep disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-full bg-terracotta px-6 py-3.5 font-bold text-espresso shadow-soft transition hover:bg-terracotta disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading
               ? 'Un instant…'
@@ -212,7 +212,7 @@ export default function AuthModal({
               setInfo('')
               setAcceptedTerms(false)
             }}
-            className="font-black text-terracotta underline"
+            className="font-black text-terracotta-deep underline"
           >
             {mode === 'signup' ? 'Se connecter' : 'Créer un compte'}
           </button>

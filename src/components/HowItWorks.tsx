@@ -38,7 +38,7 @@ export default function HowItWorks() {
               key={step.number}
               className="relative rounded-card bg-card p-6 shadow-soft ring-1 ring-bark"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-terracotta font-display text-xl font-black text-white shadow-soft">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-terracotta font-display text-xl font-black text-espresso shadow-soft">
                 {step.number}
               </span>
 

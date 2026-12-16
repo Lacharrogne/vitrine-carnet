@@ -4,16 +4,16 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'honey'
 type Size = 'md' | 'lg'
 
 const BASE =
-  'inline-flex items-center justify-center gap-2 rounded-full text-center font-bold transition duration-200 outline-none focus-visible:ring-4 focus-visible:ring-terracotta/25 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center justify-center gap-2 rounded-full text-center font-display font-semibold transition duration-150 outline-none focus-visible:ring-4 focus-visible:ring-bonbon/40 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:cursor-not-allowed disabled:opacity-60'
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    'bg-terracotta text-white shadow-soft hover:-translate-y-0.5 hover:bg-terracotta-deep hover:shadow-card',
+    'bg-bonbon text-espresso shadow-md hover:-translate-y-0.5 hover:shadow-card',
   secondary:
-    'bg-card text-cacao ring-1 ring-bark hover:-translate-y-0.5 hover:bg-linen',
+    'bg-card text-espresso shadow-sm hover:-translate-y-0.5 hover:shadow-md',
   ghost: 'text-cream-100 hover:bg-white/10',
   honey:
-    'bg-honey text-espresso shadow-soft hover:-translate-y-0.5 hover:bg-[#e7a94e] hover:shadow-card',
+    'bg-honey text-espresso shadow-md hover:-translate-y-0.5 hover:shadow-card',
 }
 
 const SIZES: Record<Size, string> = {

@@ -296,7 +296,7 @@ export default function Pricing({ session, onOpenAuth }: PricingProps) {
             {PRICING.single.priceMonthly}
           </span>{' '}
           / mois depuis{' '}
-          <a href="#hub" className="font-black text-terracotta underline">
+          <a href="#hub" className="font-black text-terracotta-deep underline">
             votre espace
           </a>
           .

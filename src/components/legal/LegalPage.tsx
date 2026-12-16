@@ -21,7 +21,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 /** Marqueur pour les informations que l'éditeur doit renseigner lui-même. */
 function Todo({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded bg-terracotta/10 px-1.5 py-0.5 font-bold text-terracotta">
+    <span className="rounded bg-terracotta/10 px-1.5 py-0.5 font-bold text-terracotta-deep">
       [{children}]
     </span>
   )
@@ -158,7 +158,7 @@ function CguBody() {
           Pour toute question :{' '}
           <a
             href={`mailto:${LINKS.CONTACT_EMAIL}`}
-            className="font-bold text-terracotta"
+            className="font-bold text-terracotta-deep"
           >
             {LINKS.CONTACT_EMAIL}
           </a>
@@ -178,7 +178,7 @@ function ConfidentialiteBody() {
           <Todo>NOM OU RAISON SOCIALE</Todo>, joignable à{' '}
           <a
             href={`mailto:${LINKS.CONTACT_EMAIL}`}
-            className="font-bold text-terracotta"
+            className="font-bold text-terracotta-deep"
           >
             {LINKS.CONTACT_EMAIL}
           </a>
@@ -269,7 +269,7 @@ function ConfidentialiteBody() {
           données. Vous pouvez les exercer à tout moment en écrivant à{' '}
           <a
             href={`mailto:${LINKS.CONTACT_EMAIL}`}
-            className="font-bold text-terracotta"
+            className="font-bold text-terracotta-deep"
           >
             {LINKS.CONTACT_EMAIL}
           </a>
@@ -312,7 +312,7 @@ function MentionsBody() {
             <strong>Contact :</strong>{' '}
             <a
               href={`mailto:${LINKS.CONTACT_EMAIL}`}
-              className="font-bold text-terracotta"
+              className="font-bold text-terracotta-deep"
             >
               {LINKS.CONTACT_EMAIL}
             </a>
@@ -367,7 +367,7 @@ export default function LegalPage({ kind }: { kind: LegalKind }) {
       <div className="mx-auto max-w-3xl px-6 py-14">
         <a
           href="#top"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-hazel transition hover:text-terracotta"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-hazel transition hover:text-terracotta-deep"
         >
           ← Retour au site
         </a>
@@ -396,7 +396,7 @@ export default function LegalPage({ kind }: { kind: LegalKind }) {
         <div className="mt-12 border-t border-bark/70 pt-6">
           <a
             href="#top"
-            className="text-sm font-bold text-hazel transition hover:text-terracotta"
+            className="text-sm font-bold text-hazel transition hover:text-terracotta-deep"
           >
             ← Retour au site
           </a>

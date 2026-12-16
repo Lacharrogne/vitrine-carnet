@@ -79,7 +79,7 @@ export default function Navbar({
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-bold text-cacao/80 transition hover:text-terracotta"
+              className="text-sm font-bold text-cacao/80 transition hover:text-terracotta-deep"
             >
               {link.label}
             </a>

@@ -15,6 +15,24 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-16
 
+### Nouvelle identité « Pop autocollant » et nouvelle Chloé
+
+- **Ce qui change** : la vitrine et le Hub changent de look, comme les trois
+  carnets : fond crème à petits points, texte et contours encre (#22183A),
+  couleur propre Bonbon (#FF8AC8), titres Fredoka et texte Nunito, cartes et
+  boutons façon autocollant, plus de dégradés (le mot mis en avant du titre
+  est surligné en jaune Soleil). Chloé est redessinée (version vectorielle) :
+  nouveaux logos des quatre apps et icônes d'app. Elle présente l'étagère des
+  carnets sur la page d'accueil et accueille dans le Hub. Les captures des
+  apps (section « Aperçu ») montrent leur nouveau look.
+- **Pourquoi** : une identité commune, reconnaissable au premier coup d'œil,
+  avec une couleur vive par carnet ; Chloé devient le visage de la famille.
+- **À savoir** : les jetons historiques (`terracotta`, `sage`, `azure`,
+  `honey`, `espresso`, `bark`…) sont conservés mais remappés vers la nouvelle
+  palette ; nouveaux jetons `bonbon` et `lilas`. Pour du texte coloré sur fond
+  clair, utiliser les variantes `-deep`. `ARCHITECTURE.md` décrit désormais
+  l'identité commune.
+
 ### Grand ménage du code
 
 - **Ce qui change** : suppression de `PLAN-SUITE.md` (plan de juillet devenu
