@@ -15,6 +15,16 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-16
 
+### Grand ménage du code
+
+- **Ce qui change** : suppression de `PLAN-SUITE.md` (plan de juillet devenu
+  faux : ancien domaine, ancien prix, isolation par schéma abandonnée), de la
+  constante `ECOSYSTEM` et de la fonction `ownedCarnets`, jamais utilisées.
+  Ajout d'une « Carte du code » dans `CLAUDE.md`.
+- **Pourquoi** : un document de plan obsolète induit en erreur ; l'état réel
+  est décrit dans `ARCHITECTURE.md`.
+- **À savoir** : aucun changement visible pour l'utilisateur.
+
 ### Budget à deux : partage d'un carnet de budget (migration 0022)
 
 - **Ce qui change** : nouvelle migration `0022_budget_sharing.sql` — tables

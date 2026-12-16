@@ -20,15 +20,6 @@ export const BRAND = {
   logo: '/logo.png',
 }
 
-/**
- * L'écosystème, en une phrase. Sert au hero et au référencement.
- */
-export const ECOSYSTEM = {
-  name: 'Les Carnets',
-  promise:
-    'Une famille d’applications qui mettent de l’ordre dans votre quotidien : vos recettes, votre argent, votre sport. Le même soin, le même calme, à chaque page.',
-}
-
 export type CarnetStatus = 'live' | 'soon'
 export type CarnetAccent = 'terracotta' | 'sage' | 'azure' | 'honey'
 
