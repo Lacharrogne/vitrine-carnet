@@ -13,6 +13,25 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-16
+
+### Budget à deux : partage d'un carnet de budget (migration 0022)
+
+- **Ce qui change** : nouvelle migration `0022_budget_sharing.sql` — tables
+  `budget_members` et `budget_invites`, fonction `can_access_budget()`, et les
+  politiques des 8 tables du budget acceptent désormais le propriétaire **ou**
+  un membre invité. Trois RPC : créer une invitation, l'accepter, lister ses
+  partages.
+- **Pourquoi** : tenir un budget de couple ou de colocation est la première
+  raison de choisir une app de budget plutôt qu'une autre ; les leaders le
+  proposent, il nous manquait.
+- **À savoir** : à exécuter **à la main** dans l'éditeur SQL de Supabase
+  (après la 0021). Sans elle, le carnet de budget fonctionne comme avant et
+  affiche « Le partage arrive très bientôt ». La migration est rejouable sans
+  erreur. On n'entre dans `budget_members` que par `accept_budget_invite` : ne
+  jamais ajouter de politique d'insertion directe. `user_id` désigne toujours
+  le propriétaire du carnet.
+
 ## 2026-12-15
 
 ### « Aujourd'hui » : les trois carnets d'un coup d'œil dans le Hub
