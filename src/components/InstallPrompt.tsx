@@ -104,12 +104,12 @@ export default function InstallPrompt() {
 
   return (
     <div className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-md sm:inset-x-auto sm:left-1/2 sm:w-[26rem] sm:-translate-x-1/2">
-      <div className="rounded-2xl border border-bark bg-card/95 p-4 shadow-lift backdrop-blur">
+      <div className="rounded-2xl bg-card p-4 shadow-lift">
         <div className="flex items-start gap-3">
           <img
             src={BRAND.logo}
             alt=""
-            className="h-11 w-11 shrink-0 rounded-xl shadow-soft"
+            className="h-11 w-11 shrink-0"
           />
           <div className="min-w-0 flex-1">
             <p className="font-display text-sm font-black text-espresso">
@@ -140,7 +140,7 @@ export default function InstallPrompt() {
           <button
             type="button"
             onClick={install}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-espresso px-4 py-2.5 text-sm font-black text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-espresso/90"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-bonbon px-4 py-2.5 text-sm font-black text-espresso shadow-sm transition hover:-translate-y-0.5 hover:bg-bonbon/90"
           >
             <Download className="h-4 w-4" />
             {isIos() ? 'Comment installer' : "Installer l'application"}

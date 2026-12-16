@@ -56,7 +56,7 @@ export default function ProblemSolution() {
         ))}
       </div>
 
-      <div className="mt-6 overflow-hidden rounded-card bg-terracotta-soft p-6 ring-1 ring-terracotta/20">
+      <div className="mt-6 overflow-hidden rounded-card bg-terracotta-soft p-6 shadow-card">
         <p className="font-display text-xl font-bold text-terracotta-deep">
           ✨ Un esprit, plusieurs carnets.
         </p>

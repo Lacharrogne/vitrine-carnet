@@ -54,10 +54,8 @@ export default function Navbar({
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b pt-[env(safe-area-inset-top)] backdrop-blur-md transition-colors duration-300 ${
-        scrolled
-          ? 'border-bark/70 bg-card/90 shadow-card'
-          : 'border-bark/40 bg-card/70'
+      className={`sticky top-0 z-40 border-b-2 border-bark pt-[env(safe-area-inset-top)] transition-colors duration-300 ${
+        scrolled ? 'bg-card' : 'bg-cream-50'
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
@@ -92,7 +90,7 @@ export default function Navbar({
             <>
               <a
                 href="#hub"
-                className="inline-flex items-center gap-2 rounded-full bg-espresso px-5 py-2.5 text-sm font-black text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-espresso/90"
+                className="inline-flex items-center gap-2 rounded-full bg-bonbon px-5 py-2.5 text-sm font-black text-espresso shadow-sm transition hover:-translate-y-0.5 hover:bg-bonbon/90"
               >
                 Mes carnets
               </a>
@@ -171,11 +169,11 @@ export default function Navbar({
       {/* Menu mobile */}
       {open && (
         <div className="min-h-[calc(100dvh-77px)] max-h-[calc(100dvh-77px)] overflow-y-auto border-t border-bark/60 bg-card px-5 py-4 lg:hidden">
-          {/* Fondu épinglé : le contenu défilé se fond dans le fond au lieu
+          {/* Bande épinglée : le contenu défilé passe sous un aplat au lieu
               d'être coupé net sous la barre. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none sticky top-0 z-10 -mx-5 -mt-4 h-6 bg-gradient-to-b from-card to-transparent"
+            className="pointer-events-none sticky top-0 z-10 -mx-5 -mt-4 h-6 bg-card"
           />
           <nav className="grid grid-cols-1 gap-1">
             {NAV_LINKS.map((link) => (

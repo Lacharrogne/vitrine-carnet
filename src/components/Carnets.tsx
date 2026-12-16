@@ -30,7 +30,7 @@ const ACCENTS: Record<CarnetAccent, AccentClasses> = {
     badge: 'bg-sage-soft text-sage-deep',
     emoji: 'bg-sage-soft',
     check: 'text-sage-deep',
-    button: 'bg-sage-deep text-white hover:-translate-y-0.5 hover:bg-[#4d5836]',
+    button: 'bg-sage text-espresso shadow-sm hover:-translate-y-0.5 hover:shadow-md',
     link: 'text-sage-deep hover:text-sage-deep',
   },
   azure: {
@@ -46,11 +46,11 @@ const ACCENTS: Record<CarnetAccent, AccentClasses> = {
   honey: {
     ring: 'ring-honey/30 hover:ring-honey/50',
     glow: 'bg-honey/20',
-    badge: 'bg-honey-soft text-[#9a6a26]',
+    badge: 'bg-honey-soft text-honey-deep',
     emoji: 'bg-honey-soft',
-    check: 'text-[#b27e34]',
-    button: 'bg-honey text-espresso hover:-translate-y-0.5 hover:bg-[#e7a94e]',
-    link: 'text-[#9a6a26] hover:text-honey',
+    check: 'text-honey-deep',
+    button: 'bg-honey text-espresso hover:-translate-y-0.5 hover:shadow-md',
+    link: 'text-honey-deep hover:underline',
   },
 }
 

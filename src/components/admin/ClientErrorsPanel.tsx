@@ -163,7 +163,7 @@ export default function ClientErrorsPanel() {
             type="button"
             onClick={() => void purge()}
             disabled={purging}
-            className="rounded-full bg-espresso px-4 py-2 text-sm font-bold text-white transition hover:-translate-y-0.5 disabled:opacity-50"
+            className="rounded-full bg-bonbon shadow-sm px-4 py-2 text-sm font-bold text-espresso transition hover:-translate-y-0.5 disabled:opacity-50"
           >
             {purging ? 'Purge…' : 'Purger > 30 j'}
           </button>
