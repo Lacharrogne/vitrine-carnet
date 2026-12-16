@@ -30,14 +30,6 @@ export function planGrantsCarnet(
   return plan === null || plan === 'all' || plan === carnet
 }
 
-/** Liste des carnets réellement débloqués par un abonnement ACTIF. */
-export function ownedCarnets(row: SubscriptionRow | null): CarnetId[] {
-  if (!isSubscriptionActive(row)) return []
-  return (['recettes', 'budget', 'sport'] as CarnetId[]).filter((carnet) =>
-    planGrantsCarnet(row?.plan ?? null, carnet),
-  )
-}
-
 /** Lit l'abonnement de l'utilisateur (sa propre ligne, protégée par RLS). */
 export async function getSubscription(
   userId: string,
