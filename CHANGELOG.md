@@ -15,6 +15,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-16
 
+### Boîte à outils : Chloé fête les réussites
+
+- **Ce qui change** : `src/lib/playful.ts` gagne `celebrate()`, `crossedThreshold()` et `reachedMilestone()`, et un composant `CelebrationHost` (Chloé qui surgit en bas de l'écran avec une bulle) est monté dans l'app, comme dans les trois carnets.
+- **Pourquoi** : garder la boîte à outils ludique identique dans les 4 dépôts ; les carnets s'en servent pour fêter objectifs, séries et paliers.
+- **À savoir** : la vitrine ne déclenche aucune fête pour l'instant.
+
 ### Animations ludiques : Chloé vivante et explosions d'emoji
 
 - **Ce qui change** : Chloé sautille au survol sur l'accueil, dans « Mon

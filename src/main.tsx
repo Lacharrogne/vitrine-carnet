@@ -1,6 +1,7 @@
 import './lib/installPrompt'
 import './lib/errorReporting'
 import { installPlayful } from './lib/playful'
+import CelebrationHost from './components/playful/CelebrationHost'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
@@ -13,6 +14,7 @@ installPlayful()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
+    <CelebrationHost />
   </StrictMode>,
 )
 
