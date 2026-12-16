@@ -15,6 +15,23 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-16
 
+### Animations ludiques : Chloé vivante et explosions d'emoji
+
+- **Ce qui change** : Chloé sautille au survol sur l'accueil, dans « Mon
+  espace » et sur les écrans de connexion. Elle surgit au-dessus du pied de
+  page en faisant défiler. Toucher un carnet de l'étagère de l'accueil fait
+  jaillir ses symboles (fruits, pièces, éclairs). L'interrupteur se trouve en
+  bas de « Mon espace ».
+- **Pourquoi** : rendre les carnets plus vivants et mignons, dans l'esprit du
+  curseur « gant de cuisine » : de petites surprises qui récompensent les
+  gestes du quotidien.
+- **À savoir** : réglage « Animations ludiques » (activé par défaut, clé locale
+  `lescarnets-playful`). « Réduire les animations » du système coupe tout.
+  Aucun son. Les explosions se déclarent avec `data-burst="🍓,🧁"` (option
+  `data-burst-count`) ou `burstAtCenter([...])` après un enregistrement réussi.
+  Le code de `src/lib/playful.ts` et de `src/components/playful/` est
+  identique dans les 4 dépôts.
+
 ### Chasse aux derniers restes de l'ancienne identité
 
 - **Ce qui change** : la barre de navigation n'est plus translucide ni floutée.

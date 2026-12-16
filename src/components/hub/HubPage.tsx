@@ -7,6 +7,8 @@ import { CHECKOUT, PRICES, buildCheckoutUrl } from '../../lib/subscription'
 import { useSubscription } from '../../lib/useSubscription'
 import TodayPanel from './TodayPanel'
 import { planGrantsCarnet, type CarnetId } from '../../lib/subscriptionService'
+import ChloeBust from '../playful/ChloeBust'
+import PlayfulToggle from '../playful/PlayfulToggle'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 const TRIAL_DAYS = 14
@@ -89,12 +91,7 @@ export default function HubPage({ session }: HubPageProps) {
         {/* En-tête / statut */}
         <header className="relative mt-8 overflow-hidden rounded-[2rem] bg-bonbon p-7 shadow-card sm:p-9">
           {/* Chloé accueille dans l'espace abonné */}
-          <img
-            src="/chloe-buste.svg"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-2 right-4 h-32 w-auto select-none sm:right-10 sm:h-44"
-          />
+          <ChloeBust className="absolute -bottom-2 right-4 h-32 w-auto sm:right-10 sm:h-44" />
           <p className="inline-flex -rotate-2 rounded-full bg-honey px-3 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-espresso shadow-sm">
             Mon espace
           </p>
@@ -340,6 +337,10 @@ export default function HubPage({ session }: HubPageProps) {
             Sans engagement · résiliable à tout moment · paiement sécurisé
           </p>
         ) : null}
+
+        <div className="mt-8">
+          <PlayfulToggle />
+        </div>
       </div>
     </div>
   )

@@ -22,6 +22,7 @@ import LegalPage from './components/legal/LegalPage'
 import { useSession } from './lib/useSession'
 import { supabase } from './lib/supabase'
 import { getMyRole } from './lib/admin'
+import ChloeBust from './components/playful/ChloeBust'
 
 /** Suit `window.location.hash` (mini-routing sans dépendance). */
 function useHash() {
@@ -87,12 +88,7 @@ export default function App() {
       return (
         <div className="paper-grain flex min-h-screen items-center justify-center px-5">
           <div className="max-w-md rounded-2xl bg-card p-8 text-center shadow-card">
-            <img
-              src="/chloe-buste.svg"
-              alt=""
-              className="mx-auto h-24 w-auto select-none"
-              draggable={false}
-            />
+            <ChloeBust className="mx-auto h-24 w-auto" />
             <h1 className="mt-3 font-display text-2xl font-black text-espresso">
               Mon espace
             </h1>
@@ -130,12 +126,7 @@ export default function App() {
       return (
         <div className="paper-grain flex min-h-screen items-center justify-center px-5">
           <div className="max-w-md rounded-2xl bg-card p-8 text-center shadow-card">
-            <img
-              src="/chloe-buste.svg"
-              alt=""
-              className="mx-auto h-24 w-auto select-none"
-              draggable={false}
-            />
+            <ChloeBust className="mx-auto h-24 w-auto" />
             <h1 className="mt-3 font-display text-2xl font-black text-espresso">
               Console d’administration
             </h1>

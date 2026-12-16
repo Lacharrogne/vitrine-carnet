@@ -1,6 +1,7 @@
 import { Heart, Leaf, ShieldCheck } from 'lucide-react'
 
 import { BRAND, CARNETS, LINKS } from '../config'
+import ChloePeek from './playful/ChloePeek'
 
 const TRUST_SIGNALS = [
   { icon: Heart, label: 'Fait avec soin' },
@@ -27,7 +28,15 @@ const YEAR = new Date().getFullYear()
 
 export default function Footer() {
   return (
-    <footer className="border-t border-bark bg-cream-50">
+    <footer className="relative mt-16 border-t border-bark bg-cream-50">
+      <ChloePeek
+        className="-top-[5.5rem] right-4 sm:right-10"
+        messages={[
+          'À très vite !',
+          'Un carnet de plus ? 💖',
+          'Merci de votre visite !',
+        ]}
+      />
       <div className="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-6 py-12 md:grid-cols-[1.2fr_2fr]">
         <div>
           <div className="flex items-center gap-3">
