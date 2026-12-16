@@ -28,6 +28,14 @@ dans les jetons `@theme` de son `src/index.css`. La mascotte Chloé (dessin
 vectoriel, une tenue par carnet) signe les logos et apparaît dans l'accueil
 de chaque carnet : `public/chloe-buste.svg` dans chaque dépôt.
 
+**Animations ludiques** (communes aux 4 apps, copiées à l'identique) :
+`src/lib/playful.ts` et `src/components/playful/`. Chloé sautille au survol
+(`ChloeBust`) et surgit au-dessus du pied de page (`ChloePeek`). Les emoji
+jaillissent au clic sur tout élément `data-burst="🍓,🧁"`, ou via
+`burstAtCenter()` après un enregistrement. Le réglage « Animations ludiques »
+(clé locale `lescarnets-playful`) est activé par défaut. « Réduire les
+animations » du système coupe tout. Aucun son.
+
 **Stack commune** : React 19 · TypeScript · Vite · Tailwind CSS v4 (tokens
 `@theme` par app) · Supabase (Postgres + Auth + Storage) · hébergement Vercel.
 

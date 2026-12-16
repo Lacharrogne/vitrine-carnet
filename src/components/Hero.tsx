@@ -2,6 +2,7 @@ import { ArrowRight, Sparkles } from 'lucide-react'
 
 import { CARNETS } from '../config'
 import Button from './Button'
+import ChloeBust from './playful/ChloeBust'
 
 const ACCENT_DOT: Record<string, string> = {
   terracotta: 'bg-terracotta',
@@ -11,6 +12,13 @@ const ACCENT_DOT: Record<string, string> = {
 }
 
 const PREVIEW_CARNETS = CARNETS.slice(0, 3)
+
+/** Ce qui jaillit quand on touche un carnet de l'étagère (animations ludiques). */
+const CARNET_BURST: Record<string, string> = {
+  recettes: '🍓,🍋,🥕,🧁',
+  budget: '🪙,💚,✨',
+  sport: '⚡,💪,🔥',
+}
 
 export default function Hero() {
   return (
@@ -82,11 +90,7 @@ export default function Hero() {
           {/* ── Aperçu de l'écosystème ── */}
           <div className="reveal animate-float relative mx-auto w-full max-w-sm pt-32 lg:mx-0">
             {/* Chloé présente son étagère de carnets */}
-            <img
-              src="/chloe-buste.svg"
-              alt="Chloé, la mascotte des Carnets"
-              className="pointer-events-none absolute left-8 top-0 h-44 w-auto select-none"
-            />
+            <ChloeBust className="absolute left-8 top-0 h-44 w-auto" />
 
             <div className="absolute -right-3 top-28 z-20 flex rotate-3 items-center gap-1.5 rounded-full bg-espresso px-3 py-1.5 shadow-lift">
               <Sparkles className="h-3 w-3 text-honey" />
@@ -114,7 +118,8 @@ export default function Hero() {
                 {PREVIEW_CARNETS.map((carnet, i) => (
                   <div
                     key={carnet.id}
-                    className={`flex items-center gap-3 rounded-xl bg-card p-3 ${
+                    data-burst={CARNET_BURST[carnet.id] ?? '💖,✨'}
+                    className={`flex cursor-pointer items-center gap-3 rounded-xl bg-card p-3 transition hover:-translate-y-0.5 ${
                       i === 0 ? 'shadow-md' : 'shadow-xs'
                     }`}
                   >
