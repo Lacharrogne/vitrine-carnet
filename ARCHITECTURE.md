@@ -55,6 +55,26 @@ Côté sport :
 - **`body_measurements`** — une série de mensurations par jour, cinq mesures
   facultatives en centimètres.
 
+Côté budget — **Budget à deux** (migration `0022`) :
+
+- **`budget_members`** — `(owner_id, member_id)` : `member_id` lit et écrit
+  dans tout le carnet de budget de `owner_id`. Lecture et suppression par l'une
+  ou l'autre partie (retirer / quitter), **aucune insertion directe** : on n'y
+  entre que par une invitation acceptée. 4 membres au plus par carnet.
+- **`budget_invites`** — lien à usage unique (`code` de 32 caractères
+  hexadécimaux), valable 7 jours, 5 en attente au plus. Seul le propriétaire
+  voit ses codes.
+- **`can_access_budget(owner)`** (SECURITY DEFINER) — vrai pour le
+  propriétaire ou un membre. Les politiques `*_all` des 8 tables du budget
+  (`accounts`, `transactions`, `monthly_budgets`, `recurring_payments`,
+  `saving_goals`, `sinking_funds`, `debts`, `investments`) s'appuient dessus :
+  `user_id` reste **le propriétaire du carnet**, même pour une ligne saisie par
+  un membre.
+- RPC `create_budget_invite()`, `accept_budget_invite(code)`,
+  `list_budget_shares()` (e-mails des seules personnes liées à l'appelant).
+- L'abonnement reste **individuel** : chaque membre passe par son propre essai
+  ou abonnement pour ouvrir l'app.
+
 Suivi technique :
 
 - **`client_errors`** — erreurs non rattrapées remontées par les quatre apps.
