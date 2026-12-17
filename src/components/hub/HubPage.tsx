@@ -2,8 +2,15 @@ import { useState } from 'react'
 import { ArrowRight, Check, Lock, Sparkles } from 'lucide-react'
 import type { Session } from '@supabase/supabase-js'
 
-import { BRAND, CARNETS } from '../../config'
-import { CHECKOUT, PRICES, buildCheckoutUrl } from '../../lib/subscription'
+import { BRAND, CARNETS, PRICING } from '../../config'
+import {
+  CHECKOUT,
+  PRICES,
+  buildCheckoutUrl,
+  formatEuro,
+  monthlyEquivalent,
+  parseEuro,
+} from '../../lib/subscription'
 import { useSubscription } from '../../lib/useSubscription'
 import TodayPanel from './TodayPanel'
 import { planGrantsCarnet, type CarnetId } from '../../lib/subscriptionService'
@@ -11,7 +18,9 @@ import ChloeBust from '../playful/ChloeBust'
 import PlayfulToggle from '../playful/PlayfulToggle'
 
 const DAY_MS = 24 * 60 * 60 * 1000
-const TRIAL_DAYS = 14
+const TRIAL_DAYS = PRICING.trialDays
+/** En dessous de ce nombre de jours, on prévient que l'essai se termine. */
+const TRIAL_ENDING_DAYS = 3
 
 type HubPageProps = {
   session: Session
@@ -33,6 +42,7 @@ export default function HubPage({ session }: HubPageProps) {
     ? Math.max(0, Math.ceil((trialEndsAt.getTime() - Date.now()) / DAY_MS))
     : 0
   const trialActive = !isPremium && trialDaysLeft > 0
+  const trialEnding = trialActive && trialDaysLeft <= TRIAL_ENDING_DAYS
 
   const hasAll = isPremium && (plan === 'all' || plan === null)
   const ownsSingle =
@@ -139,55 +149,31 @@ export default function HubPage({ session }: HubPageProps) {
           ) : null}
         </header>
 
-        <TodayPanel isAccessible={isCarnetAccessible} />
-
-        {/* Offre globale mise en avant (sauf si déjà tout débloqué) */}
-        {!hasAll ? (
-          <section className="relative mt-6 overflow-hidden rounded-[2rem] bg-espresso p-7 text-white shadow-lift sm:p-9">
-            <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-terracotta/30 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-honey/20 blur-3xl" />
-
-            <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-honey px-3 py-1.5 text-xs font-black text-espresso">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Meilleure offre
-                </span>
-                <h2 className="mt-3 font-display text-2xl font-black sm:text-3xl">
-                  Tout débloquer — Les Carnets
-                </h2>
-                <p className="mt-2 max-w-xl text-sm leading-6 text-cream-100/80">
-                  Les trois carnets réunis. À partir de 2 carnets, c’est déjà
-                  moins cher que deux abonnements séparés — et le 3ᵉ est offert.
-                </p>
-              </div>
-
-              <div className="shrink-0 text-center">
-                <div className="flex items-end justify-center gap-1">
-                  <span className="font-display text-4xl font-black">
-                    {allPrice}
-                  </span>
-                  <span className="mb-1 text-sm font-semibold text-cream-100/80">
-                    {period}
-                  </span>
-                </div>
-
-                <a
-                  href={allCheckout || undefined}
-                  className={`mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-honey px-7 py-3 text-sm font-black text-espresso shadow-soft transition hover:-translate-y-0.5 ${
-                    allCheckout ? '' : 'pointer-events-none opacity-60'
-                  }`}
-                >
-                  {allCheckout ? 'Tout débloquer' : 'Bientôt disponible'}
-                </a>
-              </div>
-            </div>
-          </section>
+        {trialEnding ? (
+          <div className="mt-4 rounded-2xl bg-honey-soft px-4 py-3 text-sm font-semibold leading-6 text-espresso ring-1 ring-honey">
+            <strong>
+              ⏳ Plus que {trialDaysLeft} jour{trialDaysLeft > 1 ? 's' : ''} d’essai.
+            </strong>{' '}
+            Vos recettes, vos comptes et vos séances restent à vous : choisissez
+            votre formule pour continuer sans interruption.{' '}
+            {/* Pas de lien #ancre : la vitrine route sur le hash (#hub). */}
+            <button
+              type="button"
+              onClick={() =>
+                document.getElementById('offres')?.scrollIntoView({ behavior: 'smooth' })
+              }
+              className="font-black text-honey-deep underline"
+            >
+              Voir les offres
+            </button>
+          </div>
         ) : null}
+
+        <TodayPanel isAccessible={isCarnetAccessible} />
 
         {/* Bascule mensuel / annuel */}
         {!hasAll ? (
-          <div className="mt-6 flex items-center justify-center gap-3">
+          <div id="offres" className="mt-6 flex scroll-mt-24 items-center justify-center gap-3">
             <span
               className={`text-sm font-bold ${yearly ? 'text-hazel' : 'text-espresso'}`}
             >
@@ -218,6 +204,53 @@ export default function HubPage({ session }: HubPageProps) {
               {PRICES.yearlySavings}
             </span>
           </div>
+        ) : null}
+
+        {/* Offre globale mise en avant (sauf si déjà tout débloqué) */}
+        {!hasAll ? (
+          <section className="relative mt-6 overflow-hidden rounded-[2rem] bg-espresso p-7 text-white shadow-lift sm:p-9">
+
+            <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-honey px-3 py-1.5 text-xs font-black text-espresso">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Meilleure offre
+                </span>
+                <h2 className="mt-3 font-display text-2xl font-black sm:text-3xl">
+                  Tout débloquer — Les Carnets
+                </h2>
+                <p className="mt-2 max-w-xl text-sm leading-6 text-cream-100/80">
+                  Les trois carnets réunis. À partir de 2 carnets, c’est déjà
+                  moins cher que deux abonnements séparés — et le 3ᵉ est offert.
+                </p>
+              </div>
+
+              <div className="shrink-0 text-center">
+                <div className="flex items-end justify-center gap-1">
+                  <span className="font-display text-4xl font-black">
+                    {allPrice}
+                  </span>
+                  <span className="mb-1 text-sm font-semibold text-cream-100/80">
+                    {period}
+                  </span>
+                </div>
+                {yearly ? (
+                  <p className="text-xs font-bold text-cream-100/80">
+                    soit {monthlyEquivalent(PRICES.all.yearly)} / mois
+                  </p>
+                ) : null}
+
+                <a
+                  href={allCheckout || undefined}
+                  className={`mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-honey px-7 py-3 text-sm font-black text-espresso shadow-soft transition hover:-translate-y-0.5 ${
+                    allCheckout ? '' : 'pointer-events-none opacity-60'
+                  }`}
+                >
+                  {allCheckout ? 'Tout débloquer' : 'Bientôt disponible'}
+                </a>
+              </div>
+            </div>
+          </section>
         ) : null}
 
         {/* Cartes carnet */}
@@ -293,6 +326,11 @@ export default function HubPage({ session }: HubPageProps) {
                           {period}
                         </span>
                       </div>
+                      {yearly ? (
+                        <p className="-mt-2 mb-3 text-xs font-bold text-hazel">
+                          soit {monthlyEquivalent(PRICES.single.yearly)} / mois
+                        </p>
+                      ) : null}
                       <a
                         href={singleCheckout || undefined}
                         className={`inline-flex w-full items-center justify-center gap-2 rounded-full border border-terracotta/30 bg-terracotta-soft px-5 py-3 text-sm font-black text-terracotta-deep transition hover:-translate-y-0.5 hover:bg-terracotta hover:text-white ${
@@ -316,7 +354,8 @@ export default function HubPage({ session }: HubPageProps) {
               Besoin d’un 2ᵉ carnet ?
             </p>
             <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-cacao">
-              Deux carnets à l’unité coûtent 4,98 € — l’offre complète est à{' '}
+              Deux carnets à l’unité coûtent{' '}
+              {formatEuro(parseEuro(PRICES.single.monthly) * 2)} — l’offre complète est à{' '}
               {PRICES.all.monthly}/mois et débloque les trois. Passez au global,
               c’est tout bénéfice.
             </p>
@@ -334,7 +373,7 @@ export default function HubPage({ session }: HubPageProps) {
         {/* Réassurance */}
         {!hasAll ? (
           <p className="mt-6 text-center text-sm font-semibold text-hazel">
-            Sans engagement · résiliable à tout moment · paiement sécurisé
+            Sans engagement · résiliable à tout moment · paiement sécurisé · vos données restent à vous
           </p>
         ) : null}
 

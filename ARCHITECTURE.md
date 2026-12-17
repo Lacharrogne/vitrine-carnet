@@ -202,6 +202,14 @@ en conserve le détail et l'historique.
   ratées), contexte compris. Anti-doublon et plafond de 10 envois par session
   (`src/lib/errorThrottle.ts`, `fromConsoleArgs`). Consultation dans la console
   d'administration, messages identiques regroupés.
+- **Rappels du jour** — dans chaque carnet, une fois par jour à l'ouverture de
+  l'accueil, Chloé rappelle ce qui arrive (charges sous 3 jours, séance du
+  jour, menu) et la fin d'essai dans les 3 derniers jours. Rappel **dans
+  l'app** (`src/lib/reminders.ts` + `DailyReminder.tsx`, identiques dans les 3
+  carnets) : aucune notification serveur n'est en place.
+- **Prix affichés** — le Hub et la console lisent tous `PRICING`
+  (`src/config.ts`) via `PRICES` (`src/lib/subscription.ts`) : aucune valeur
+  recopiée ailleurs.
 - **Avis des utilisateurs** — page « Avis » (`/avis`) dans chaque carnet,
   stockés dans `feedback` (migration `0021`), triés dans la console.
 - **Ponts entre carnets** — par liens, jamais par écriture croisée dans les
