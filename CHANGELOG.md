@@ -15,6 +15,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-17
 
+### Vitrine plus convaincante : vrais avis, FAQ juste, meilleur référencement (#35)
+
+- **Ce qui change** : nouvelle section « Ils en parlent » sur la page d’accueil, alimentée par de vrais avis envoyés depuis la page « Avis » des carnets — uniquement ceux dont l’auteur a coché « J’accepte que mon avis soit affiché », puis choisis dans la console (bouton « Afficher sur la vitrine » dans « Avis reçus »). Migration `0023` (colonnes `public_consent`, `public_name`, `published` et RPC publique `get_public_reviews`). La FAQ est réécrite : elle affirmait à tort qu’il faut un compte par carnet (un seul suffit), affiche désormais les vrais prix lus dans `PRICING`, et répond à deux nouvelles questions (les carnets se parlent-ils, comment donner son avis). Référencement : titre et description plus parlants, adresse canonique, aperçus de partage complets (image en adresse absolue), `sitemap.xml`, et données structurées (organisation, site, les trois applications avec leur prix, FAQ) générées au build.
+- **Pourquoi** : rendre la vitrine plus convaincante (étape 4 du plan) : de vrais témoignages, des réponses exactes et une meilleure présence dans les moteurs de recherche.
+- **À savoir** : **la migration `0023` est à exécuter dans Supabase** ; avant, la section d’avis reste cachée et la console affiche les avis comme avant. Jamais de faux avis pour remplir : la section ne s’affiche que s’il y a au moins un avis publié. La FAQ vit dans `src/data/faq.ts` (texte brut) : la modifier met à jour la page **et** le JSON-LD. Les captures d’écran datent de la nouvelle identité (#26, #33), elles restent à jour.
+
 ### « Ma semaine » : un bilan hebdomadaire des trois carnets dans le Hub (#34)
 
 - **Ce qui change** : sous « Aujourd'hui », le Hub affiche le bilan de la semaine en cours : dépenses (et la catégorie principale), séances et temps actif, recettes cuisinées et repas planifiés, chacun comparé à la même portion de la semaine dernière (lundi → même jour). Chloé résume la semaine en une phrase encourageante. Seuls les carnets accessibles s'affichent.

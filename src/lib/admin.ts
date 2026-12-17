@@ -143,18 +143,42 @@ export type Feedback = {
   contact_email: string | null
   status: FeedbackStatus
   created_at: string
+  /** Migration 0023 : l'auteur accepte l'affichage sur la vitrine. */
+  public_consent: boolean
+  public_name: string | null
+  /** Choisi par l'admin pour la section « Ils en parlent » de la vitrine. */
+  published: boolean
 }
 
-/** Derniers avis reçus, les plus récents d'abord (lecture réservée par la RLS). */
-export async function listFeedback(limit = 200): Promise<Feedback[]> {
-  const { data, error } = await client()
-    .from('feedback')
-    .select('id, user_id, app, kind, rating, message, path, contact_email, status, created_at')
-    .order('created_at', { ascending: false })
-    .limit(limit)
+const FEEDBACK_COLUMNS = 'id, user_id, app, kind, rating, message, path, contact_email, status, created_at'
 
+/**
+ * Derniers avis reçus, les plus récents d'abord (lecture réservée par la RLS).
+ * Si la migration 0023 n'est pas encore appliquée, on relit sans les colonnes
+ * de publication plutôt que d'échouer.
+ */
+export async function listFeedback(limit = 200): Promise<Feedback[]> {
+  const query = (columns: string) =>
+    client().from('feedback').select(columns).order('created_at', { ascending: false }).limit(limit)
+
+  let { data, error } = await query(`${FEEDBACK_COLUMNS}, public_consent, public_name, published`)
+  if (error && (error.code === '42703' || error.code === 'PGRST204')) {
+    ;({ data, error } = await query(FEEDBACK_COLUMNS))
+  }
   if (error) throw error
-  return (data as Feedback[] | null) ?? []
+
+  return ((data ?? []) as unknown as Partial<Feedback>[]).map((row) => ({
+    ...(row as Feedback),
+    public_consent: row.public_consent === true,
+    public_name: row.public_name ?? null,
+    published: row.published === true,
+  }))
+}
+
+/** Publie (ou retire) un avis sur la vitrine ; refusé par la base sans l'accord de l'auteur. */
+export async function setFeedbackPublished(id: string, published: boolean) {
+  const { error } = await client().from('feedback').update({ published }).eq('id', id)
+  if (error) throw error
 }
 
 export async function setFeedbackStatus(id: string, status: FeedbackStatus) {

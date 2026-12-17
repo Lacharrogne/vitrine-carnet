@@ -107,7 +107,14 @@ Suivi technique :
   statut de traitement (`new` / `read` / `done`). Écriture ouverte (anonyme
   autorisé, jamais au nom d'autrui), chacun relit ses avis, **lecture complète
   et changement de statut réservés aux administrateurs** (panneau « Avis
-  reçus » de la console).
+  reçus » de la console). Migration `0023` : `public_consent` (accord de
+  l'auteur à l'envoi), `public_name` (prénom ou pseudo, 1–40 caractères,
+  facultatif) et `published` (choix de l'admin). Contrainte : jamais
+  `published` sans `public_consent` ; à l'insertion, `published` doit être
+  faux. La vitrine lit les avis publiés via la RPC publique
+  **`get_public_reviews(max_count)`** (anon autorisé, SECURITY DEFINER) qui ne
+  renvoie que carnet, note, message, prénom et date — jamais l'utilisateur,
+  l'e-mail ni la page.
 
 Fonctions RPC (SECURITY DEFINER, réservées aux admins via `is_admin()`) :
 `grant_comp_access` / `revoke_comp_access` (premium gratuit, `source='comp'`),
@@ -211,7 +218,12 @@ en conserve le détail et l'historique.
   (`src/config.ts`) via `PRICES` (`src/lib/subscription.ts`) : aucune valeur
   recopiée ailleurs.
 - **Avis des utilisateurs** — page « Avis » (`/avis`) dans chaque carnet,
-  stockés dans `feedback` (migration `0021`), triés dans la console.
+  stockés dans `feedback` (migration `0021`), triés dans la console. Avec
+  l'accord de l'auteur (case à l'envoi, migration `0023`), l'admin peut en
+  afficher sur la page d'accueil (section « Ils en parlent »,
+  `src/components/Reviews.tsx`), qui se masque tant qu'aucun n'est publié.
+  Les carnets renvoient l'avis sans les champs de publication si la base
+  n'est pas encore migrée.
 - **Ponts entre carnets** — par liens, jamais par écriture croisée dans les
   tables d'un autre carnet : recettes → budget (`/transactions?action=new&…`,
   dépense pré-remplie à valider) et sport → recettes

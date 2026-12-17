@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import {
   listFeedback,
+  setFeedbackPublished,
   setFeedbackStatus,
   type Feedback,
   type FeedbackStatus,
@@ -96,6 +97,22 @@ export default function FeedbackPanel() {
     }
   }
 
+  const togglePublished = async (item: Feedback) => {
+    const published = !item.published
+    try {
+      await setFeedbackPublished(item.id, published)
+      setItems((current) =>
+        current.map((row) => (row.id === item.id ? { ...row, published } : row)),
+      )
+    } catch {
+      setMessage(
+        'La publication a échoué. La migration 0023 est-elle appliquée ?',
+      )
+    }
+  }
+
+  const publishedCount = items.filter((item) => item.published).length
+
   return (
     <section className="mt-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -132,6 +149,7 @@ export default function FeedbackPanel() {
         {average !== null
           ? `Note moyenne : ${average.toFixed(1).replace('.', ',')} / 5 sur ${ratings.length} avis notés.`
           : 'Aucune note pour l’instant.'}
+        {` ${publishedCount} avis affiché${publishedCount > 1 ? 's' : ''} sur la vitrine.`}
       </p>
 
       {message && (
@@ -167,6 +185,12 @@ export default function FeedbackPanel() {
                     <span className="text-bark">{'★'.repeat(5 - item.rating)}</span>
                   </span>
                 )}
+                {item.public_consent && (
+                  <span className="rounded-full bg-sage-soft px-2.5 py-0.5 text-xs font-black text-sage-deep">
+                    {item.published ? '🌐 Sur la vitrine' : 'Accepte la publication'}
+                    {item.public_name ? ` · ${item.public_name}` : ''}
+                  </span>
+                )}
                 {item.status === 'new' && (
                   <span className="rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-black text-red-700">
                     Nouveau
@@ -197,6 +221,20 @@ export default function FeedbackPanel() {
                     {STATUS_LABEL[status]}
                   </button>
                 ))}
+                {item.public_consent && (
+                  <button
+                    type="button"
+                    onClick={() => void togglePublished(item)}
+                    aria-pressed={item.published}
+                    className={
+                      item.published
+                        ? 'rounded-full border border-bark bg-sage px-3 py-1.5 text-xs font-black text-espresso transition hover:bg-sage-soft'
+                        : 'rounded-full border border-bark px-3 py-1.5 text-xs font-bold text-sage-deep transition hover:bg-sage-soft'
+                    }
+                  >
+                    {item.published ? 'Retirer de la vitrine' : 'Afficher sur la vitrine'}
+                  </button>
+                )}
               </div>
             </li>
           ))}
