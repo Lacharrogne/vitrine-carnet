@@ -196,8 +196,11 @@ en conserve le détail et l'historique.
 - **Lint bloquant, zéro erreur** — les rares exceptions sont annotées avec leur
   justification dans le code.
 - **Tests** — 143 au total (recettes, budget, sport).
-- **Suivi d'erreurs** — les erreurs non rattrapées remontent dans
-  `client_errors` (migration `0020`) et se consultent dans la console
+- **Suivi d'erreurs** — remontent dans `client_errors` (migration `0020`) :
+  erreurs non rattrapées, promesses rejetées, plantages d'affichage
+  (ErrorBoundary) et **tous les `console.error`** (sauvegardes ou synchros
+  ratées), contexte compris. Anti-doublon et plafond de 10 envois par session
+  (`src/lib/errorThrottle.ts`, `fromConsoleArgs`). Consultation dans la console
   d'administration, messages identiques regroupés.
 - **Avis des utilisateurs** — page « Avis » (`/avis`) dans chaque carnet,
   stockés dans `feedback` (migration `0021`), triés dans la console.
