@@ -5,11 +5,16 @@ export default function BrowserFrame({
   src,
   alt,
   url,
+  srcSet,
+  sizes,
   className = '',
 }: {
   src: string
   alt: string
   url?: string
+  /** Variantes de taille, pour que le mobile ne télécharge pas l'image pleine résolution. */
+  srcSet?: string
+  sizes?: string
   className?: string
 }) {
   return (
@@ -30,6 +35,8 @@ export default function BrowserFrame({
 
       <img
         src={src}
+        srcSet={srcSet}
+        sizes={sizes}
         alt={alt}
         loading="lazy"
         className="block h-auto w-full"

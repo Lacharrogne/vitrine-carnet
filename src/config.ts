@@ -17,7 +17,7 @@
 export const BRAND = {
   name: 'Les Carnets',
   tagline: 'Une vie organisée, carnet après carnet',
-  logo: '/logo.png',
+  logo: '/logo-192.webp',
 }
 
 export type CarnetStatus = 'live' | 'soon'
@@ -57,7 +57,7 @@ export const CARNETS: Carnet[] = [
     description:
       'Réunissez vos recettes, planifiez vos repas et préparez vos courses — tout dans un seul carnet, simple et chaleureux.',
     emoji: '🍳',
-    logo: '/logo-recettes.png',
+    logo: '/logo-recettes-192.webp',
     accent: 'terracotta',
     status: 'live',
     highlights: [
@@ -75,7 +75,7 @@ export const CARNETS: Carnet[] = [
     description:
       'La puissance d’un tableur, sans la complexité d’Excel. Suivez revenus, dépenses, budgets et épargne, et sachez toujours où vous en êtes.',
     emoji: '🪙',
-    logo: '/logo-budget.png',
+    logo: '/logo-budget-192.webp',
     accent: 'sage',
     status: 'live',
     highlights: [
@@ -93,7 +93,7 @@ export const CARNETS: Carnet[] = [
     description:
       'Planifiez vos séances, suivez vos progrès et gardez le rythme. Un carnet d’entraînement clair qui vous motive sans vous juger.',
     emoji: '🏃',
-    logo: '/logo-sport.png',
+    logo: '/logo-sport-192.webp',
     accent: 'azure',
     status: 'live',
     highlights: [

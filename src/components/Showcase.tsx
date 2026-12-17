@@ -44,6 +44,8 @@ export default function Showcase() {
             <figure key={shot.src} className="flex flex-col">
               <BrowserFrame
                 src={shot.src}
+                srcSet={`${shot.src.replace('.webp', '-480.webp')} 480w, ${shot.src.replace('.webp', '-960.webp')} 960w, ${shot.src} 1440w`}
+                sizes="(max-width: 960px) 100vw, 896px"
                 alt={shot.alt}
                 url={shot.url}
                 className="transition duration-300 hover:-translate-y-1 hover:shadow-lift"
