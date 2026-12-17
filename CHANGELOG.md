@@ -15,6 +15,19 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-17
 
+### Hub : offres plus lisibles, fin d'essai annoncée, prix enfin à une seule source
+
+- **Ce qui change** :
+  - L'interrupteur Mensuel / Annuel est placé **au-dessus** de l'offre complète, qu'il modifie aussi (il était en dessous).
+  - En annuel, l'équivalent mensuel s'affiche (« soit 3,33 € / mois »).
+  - Dans les 3 derniers jours d'essai, un encadré « Plus que 2 jours d'essai » rappelle que les données restent à l'utilisateur et fait défiler jusqu'aux offres.
+  - Les halos flous de la carte « Meilleure offre » sont retirés (règle de l'identité).
+  - La réassurance ajoute « vos données restent à vous ».
+- **Pourquoi** : rendre le choix de formule plus simple au moment où l'essai se termine.
+- **À savoir** :
+  - `PRICES` (`src/lib/subscription.ts`) recopiait les prix en dur : il lit désormais `PRICING` (`src/config.ts`). Il en va de même pour la durée d'essai du Hub, le calcul « deux carnets à l'unité », et l'estimation de revenu de la console d'administration, qui comptait encore 5,99 € par abonné au lieu de 3,99 €.
+  - Ne pas mettre de lien `#ancre` dans le Hub : la vitrine route sur le hash (`#hub`).
+
 ### Vérification mobile : menu corrigé
 
 - **Ce qui change** : la bande en haut du menu mobile ne mord plus sur le premier lien à l'ouverture.

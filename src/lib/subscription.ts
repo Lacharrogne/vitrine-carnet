@@ -1,3 +1,5 @@
+import { PRICING } from '../config'
+
 /**
  * Abonnement unique « Les Carnets » — un seul paiement débloque tous les
  * carnets. Les liens de checkout Lemon Squeezy viennent des variables d'env.
@@ -85,10 +87,28 @@ export const IS_BILLING_CONFIGURED = Boolean(
 )
 
 /** Grille tarifaire (affichage). */
+/** Prix affichés, tirés de `PRICING` (src/config.ts) : aucune valeur ici. */
 export const PRICES = {
-  single: { monthly: '2,49 €', yearly: '24,99 €' },
-  all: { monthly: '3,99 €', yearly: '39,99 €' },
-  yearlySavings: '2 mois offerts',
+  single: { monthly: PRICING.single.priceMonthly, yearly: PRICING.single.priceYearly },
+  all: { monthly: PRICING.premium.priceMonthly, yearly: PRICING.premium.priceYearly },
+  yearlySavings: PRICING.premium.yearlySavings,
+}
+
+/** « 2,49 € » → 2.49 (pur). */
+export function parseEuro(label: string): number {
+  const value = Number(label.replace(/[^\d,.-]/g, '').replace(',', '.'))
+  return Number.isFinite(value) ? value : 0
+}
+
+/** 2.49 → « 2,49 € » (tronqué au centime : un équivalent mensuel n'est jamais gonflé). */
+export function formatEuro(value: number): string {
+  const cents = Math.floor(value * 100 + 1e-6) / 100
+  return `${cents.toFixed(2).replace('.', ',')}\u00a0€`
+}
+
+/** Équivalent mensuel d'un prix annuel : « 39,99 € » → « 3,33 € ». */
+export function monthlyEquivalent(yearlyLabel: string): string {
+  return formatEuro(parseEuro(yearlyLabel) / 12)
 }
 
 /**

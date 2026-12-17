@@ -16,6 +16,7 @@ import {
   type AdminOverview,
   type AdminUser,
 } from '../../lib/admin'
+import { PRICES, parseEuro } from '../../lib/subscription'
 import ClientErrorsPanel from './ClientErrorsPanel'
 import FeedbackPanel from './FeedbackPanel'
 
@@ -130,14 +131,15 @@ export default function AdminPage({ email }: AdminPageProps) {
     })
   }, [users, query, filterMode])
 
-  // Revenu mensuel estimé : abonnements payants (hors accès offerts) × 5,99 €.
+  // Revenu mensuel estimé : abonnements payants (hors accès offerts) × prix
+  // mensuel de la suite (PRICING). Majorant : les carnets seuls coûtent moins.
   const estimatedRevenue = useMemo(() => {
     const paying = users.filter(
       (u) =>
         (u.sub_status === 'active' || u.sub_status === 'on_trial') &&
         u.sub_source !== 'comp',
     ).length
-    return paying * 5.99
+    return paying * parseEuro(PRICES.all.monthly)
   }, [users])
 
   // Nouveaux comptes sur les 7 derniers jours.
@@ -257,7 +259,7 @@ export default function AdminPage({ email }: AdminPageProps) {
           label="Revenu / mois"
           value={`${estimatedRevenue.toFixed(2).replace('.', ',')} €`}
           accent="text-terracotta-deep"
-          hint="Estimation (payants × 5,99 €)"
+          hint={`Estimation (payants × ${PRICES.all.monthly})`}
         />
         <StatCard
           label="Accès offerts"
