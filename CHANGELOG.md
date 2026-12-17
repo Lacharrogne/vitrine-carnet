@@ -15,6 +15,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-17
 
+### Plus rapide et plus lisible : audit vitesse et accessibilité (#33)
+
+- **Ce qui change** : les polices Fredoka et Nunito sont hébergées par l'app (`public/fonts`, licence OFL jointe) au lieu d'être chargées chez Google ; le logo affiché est une petite version WebP (`logo-192.webp`, 10 Ko au lieu de 52 Ko) ; un `robots.txt` est ajouté ; le service worker garde polices et logo pour le hors-ligne (version de cache incrémentée). Captures de la page d'accueil servies en 480, 960 ou 1440 px selon l'écran (`srcSet`), logos des carnets en WebP 192 px, tomate et vert profonds légèrement assombris comme dans les carnets, logo de la barre de navigation sans texte alternatif redondant. Résultat mesuré : vitesse 83 → 95, SEO 92 → 100.
+- **Pourquoi** : audit Lighthouse et axe des pages. La feuille de polices Google bloquait l'affichage (jusqu'à 0,9 s) et envoyait l'adresse IP des visiteurs à Google, un point sensible au regard du RGPD. Le contrôle d'accessibilité relevait des textes sous le contraste minimal (4,5:1) et des champs sans nom lisible par un lecteur d'écran.
+- **À savoir** : ne pas remettre de lien vers fonts.googleapis.com. Une nouvelle graisse se déclare dans le bloc `@font-face` en fin de `src/index.css` (les fichiers couvrent déjà 400 à 900). Pour un texte gris secondaire, utiliser `slate-500`/`stone-500` minimum : `-400` est réservé aux icônes et bordures.
+
 ### Carte des gros fichiers mise à jour après le découpage (#32)
 
 - **Ce qui change** : la ligne « Fichiers devenus très gros » d'`ARCHITECTURE.md` décrit l'état après le découpage des carnets (budget #51, sport #54, recettes #51) et liste les quatre fichiers qui dépassent encore 1 000 lignes.

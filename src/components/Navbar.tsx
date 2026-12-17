@@ -63,7 +63,7 @@ export default function Navbar({
         <a href="#top" className="flex items-center gap-2.5">
           <img
             src={BRAND.logo}
-            alt={BRAND.name}
+            alt=""
             className="h-12 w-12 object-contain drop-shadow-sm"
           />
           <span className="font-display text-lg font-black text-espresso">
