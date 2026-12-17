@@ -15,6 +15,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-17
 
+### Carte des gros fichiers mise à jour après le découpage (#32)
+
+- **Ce qui change** : la ligne « Fichiers devenus très gros » d'`ARCHITECTURE.md` décrit l'état après le découpage des carnets (budget #51, sport #54, recettes #51) et liste les quatre fichiers qui dépassent encore 1 000 lignes.
+- **Pourquoi** : l'ancienne liste annonçait des tailles qui n'étaient plus vraies.
+- **À savoir** : les fichiers restants sont d'un seul tenant (un fournisseur d'état, une page de statistiques, une fiche recette, le routeur du sport) : les alléger demandera des hooks dédiés, pas un simple déplacement.
+
 ### Hub : offres plus lisibles, fin d'essai annoncée, prix enfin à une seule source
 
 - **Ce qui change** :

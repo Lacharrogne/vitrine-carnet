@@ -228,10 +228,13 @@ en conserve le détail et l'historique.
 - **Volume des erreurs** — la table n'a pas de purge automatique. Lancer
   `purge_client_errors(30)` de temps en temps, ou depuis le bouton de la
   console d'administration.
-- **Fichiers devenus très gros**, là où se cachent les régressions :
-  `BudgetContext.tsx` 1980 l. · `GoalsPage.tsx` 1927 l. ·
-  `TransactionsPage.tsx` 1621 l. · `PlanningPage.tsx` (sport) 1616 l. ·
-  `RecipeDetailsPage.tsx` 1598 l.
+- **Gros fichiers** (découpés en décembre 2026, sans changement de
+  comportement : formulaires, cartes et blocs dans `src/components/<domaine>/`) :
+  restent au-dessus de 1 000 lignes `BudgetContext.tsx` 1760 l. (un seul
+  fournisseur d'état ; ses calculs purs sont dans `src/lib/transactionEffects.ts`),
+  `StatsPage.tsx` (budget) 1455 l., `RecipeDetailsPage.tsx` 1099 l. et
+  `App.tsx` (sport) 1070 l. Aller plus loin demande de vrais hooks dédiés,
+  pas un simple déplacement.
 
 ### Principes qui ne changent pas
 
