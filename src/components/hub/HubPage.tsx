@@ -13,6 +13,7 @@ import {
 } from '../../lib/subscription'
 import { useSubscription } from '../../lib/useSubscription'
 import TodayPanel from './TodayPanel'
+import WeekRecap from './WeekRecap'
 import { planGrantsCarnet, type CarnetId } from '../../lib/subscriptionService'
 import ChloeBust from '../playful/ChloeBust'
 import PlayfulToggle from '../playful/PlayfulToggle'
@@ -170,6 +171,8 @@ export default function HubPage({ session }: HubPageProps) {
         ) : null}
 
         <TodayPanel isAccessible={isCarnetAccessible} />
+
+        <WeekRecap isAccessible={isCarnetAccessible} />
 
         {/* Bascule mensuel / annuel */}
         {!hasAll ? (

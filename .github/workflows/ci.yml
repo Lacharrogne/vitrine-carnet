@@ -25,6 +25,9 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
 
+      - name: Tests
+        run: npm run test
+
       # Valeurs de démonstration : le build a seulement besoin que les
       # variables existent, il ne contacte aucun service.
       - name: Build

@@ -71,7 +71,8 @@ possible, et **sans jamais mentionner un nom de modèle d'IA**.
   d'accueil marketing (composants `src/components/*.tsx`, dans l'ordre de la
   page).
 - **Hub d'abonnement** : `src/components/hub/` (compte, abonnement, panneau
-  « Aujourd'hui » via `src/lib/today.ts`).
+  « Aujourd'hui » via `src/lib/today.ts`, bilan « Ma semaine » via
+  `src/lib/weekly.ts`, testé avec vitest : `npm run test`).
 - **Console d'administration** : `src/components/admin/` + `src/lib/admin.ts`
   (RPC réservées aux admins).
 - **Prix et paiement** : `src/config.ts` (`PRICING`, seule source),
