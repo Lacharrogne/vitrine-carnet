@@ -15,6 +15,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-17
 
+### Vérification mobile : menu corrigé
+
+- **Ce qui change** : la bande en haut du menu mobile ne mord plus sur le premier lien à l'ouverture.
+- **Pourquoi** : revue des 4 apps en taille téléphone (360 et 390 px) ; aucune page ne déborde en largeur.
+- **À savoir** : les mentions légales et la politique de confidentialité contiennent encore des champs à compléter (raison sociale, SIRET, adresse, directeur de publication, région d'hébergement).
+
 ### Les erreurs de sauvegarde remontent enfin au suivi d'erreurs
 
 - **Ce qui change** : en production, chaque `console.error` (sauvegarde ratée, synchro en échec, lecture refusée…) est désormais envoyé dans `client_errors`, avec son contexte (« Erreur lors de la sauvegarde — Failed to fetch »). Les erreurs Supabase (objets `{ message, code }`) sont lues correctement. Une même erreur vue deux fois (ErrorBoundary puis console) ne part qu'une fois.

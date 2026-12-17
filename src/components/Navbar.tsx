@@ -168,12 +168,12 @@ export default function Navbar({
 
       {/* Menu mobile */}
       {open && (
-        <div className="min-h-[calc(100dvh-77px)] max-h-[calc(100dvh-77px)] overflow-y-auto border-t border-bark/60 bg-card px-5 py-4 lg:hidden">
+        <div className="min-h-[calc(100dvh-77px)] max-h-[calc(100dvh-77px)] overflow-y-auto border-t border-bark/60 bg-card px-5 pb-4 lg:hidden">
           {/* Bande épinglée : le contenu défilé passe sous un aplat au lieu
               d'être coupé net sous la barre. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none sticky top-0 z-10 -mx-5 -mt-4 h-6 bg-card"
+            className="pointer-events-none sticky top-0 z-10 -mx-5 h-4 bg-card"
           />
           <nav className="grid grid-cols-1 gap-1">
             {NAV_LINKS.map((link) => (
