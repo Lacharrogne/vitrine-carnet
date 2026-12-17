@@ -15,6 +15,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-17
 
+### « Ma semaine » : un bilan hebdomadaire des trois carnets dans le Hub (#34)
+
+- **Ce qui change** : sous « Aujourd'hui », le Hub affiche le bilan de la semaine en cours : dépenses (et la catégorie principale), séances et temps actif, recettes cuisinées et repas planifiés, chacun comparé à la même portion de la semaine dernière (lundi → même jour). Chloé résume la semaine en une phrase encourageante. Seuls les carnets accessibles s'affichent.
+- **Pourquoi** : donner une raison de revenir chaque semaine et rendre visible l'intérêt d'avoir les trois carnets ensemble.
+- **À savoir** : lecture seule, aucune nouvelle table ni migration. L'épargne et les investissements ne comptent pas comme des dépenses. Pour les recettes, seule la dernière date de cuisson est connue : on compte les recettes cuisinées depuis lundi, sans comparaison avec la semaine passée. La vitrine a désormais des tests (vitest, `npm run test`, lancés par la CI) ; `vitest` a été ajouté avec `--legacy-peer-deps` à cause d'un bug de npm sur une dépendance optionnelle.
+
 ### Plus rapide et plus lisible : audit vitesse et accessibilité (#33)
 
 - **Ce qui change** : les polices Fredoka et Nunito sont hébergées par l'app (`public/fonts`, licence OFL jointe) au lieu d'être chargées chez Google ; le logo affiché est une petite version WebP (`logo-192.webp`, 10 Ko au lieu de 52 Ko) ; un `robots.txt` est ajouté ; le service worker garde polices et logo pour le hors-ligne (version de cache incrémentée). Captures de la page d'accueil servies en 480, 960 ou 1440 px selon l'écran (`srcSet`), logos des carnets en WebP 192 px, tomate et vert profonds légèrement assombris comme dans les carnets, logo de la barre de navigation sans texte alternatif redondant. Résultat mesuré : vitesse 83 → 95, SEO 92 → 100.

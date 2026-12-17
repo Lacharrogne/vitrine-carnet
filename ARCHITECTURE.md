@@ -220,6 +220,12 @@ en conserve le détail et l'historique.
   Abonnements lit `workouts` pour le coût par séance d'un abonnement sportif.
 - **« Aujourd'hui »** — bloc du Hub (`#hub`) qui lit, sans jamais écrire, le
   menu du jour, la prochaine séance et les dépenses du mois (`src/lib/today.ts`).
+- **« Ma semaine »** — bilan du Hub sous « Aujourd'hui » : dépenses, séances et
+  recettes cuisinées depuis lundi, comparées à la même portion de la semaine
+  dernière, avec un mot de Chloé. Lecture seule de `transactions`, `workouts`,
+  `cooking_history` et `meal_plan_entries` ; calculs purs et testés dans
+  `src/lib/weekly.ts`. L'épargne et les investissements ne comptent pas comme
+  des dépenses.
 - **Ton** — le Carnet de sport tutoie (ton de coach) ; la vitrine, les
   recettes et le budget vouvoient. Garder cette règle dans tout nouveau texte.
 
