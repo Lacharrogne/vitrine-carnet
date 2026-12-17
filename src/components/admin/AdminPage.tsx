@@ -10,15 +10,17 @@ import {
   deleteUser,
   getOverview,
   grantComp,
+  listUserActivity,
   listUsers,
   revokeComp,
   setRole,
   type AdminOverview,
   type AdminUser,
 } from '../../lib/admin'
-import { PRICES, parseEuro } from '../../lib/subscription'
+import { computeInsights, type UserActivity } from '../../lib/adminMetrics'
 import ClientErrorsPanel from './ClientErrorsPanel'
 import FeedbackPanel from './FeedbackPanel'
+import InsightsPanel from './InsightsPanel'
 
 type AdminPageProps = {
   /** E-mail de l'admin connecté (affiché dans l'en-tête). */
@@ -49,7 +51,7 @@ function StatCard({
 
 function SubBadge({ status, source }: { status: string; source: string }) {
   const isComp = source === 'comp'
-  const isPremium = status === 'active' || status === 'on_trial'
+  const isPremium = status === 'active'
 
   const cls = isComp
     ? 'bg-honey/20 text-honey-deep'
@@ -80,6 +82,7 @@ export default function AdminPage({ email }: AdminPageProps) {
   const [denied, setDenied] = useState(false)
   const [overview, setOverview] = useState<AdminOverview | null>(null)
   const [users, setUsers] = useState<AdminUser[]>([])
+  const [activity, setActivity] = useState<UserActivity[]>([])
   const [query, setQuery] = useState('')
   const [filterMode, setFilterMode] = useState<
     'all' | 'premium' | 'comp' | 'admin'
@@ -101,6 +104,7 @@ export default function AdminPage({ email }: AdminPageProps) {
       }
       setOverview(ov)
       setUsers(us)
+      setActivity(await listUserActivity(us))
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Erreur de chargement.')
     } finally {
@@ -122,8 +126,7 @@ export default function AdminPage({ email }: AdminPageProps) {
 
       const matchesMode =
         filterMode === 'all' ||
-        (filterMode === 'premium' &&
-          (u.sub_status === 'active' || u.sub_status === 'on_trial')) ||
+        (filterMode === 'premium' && u.sub_status === 'active' && u.sub_source !== 'comp') ||
         (filterMode === 'comp' && u.sub_source === 'comp') ||
         (filterMode === 'admin' && u.role === 'admin')
 
@@ -131,23 +134,8 @@ export default function AdminPage({ email }: AdminPageProps) {
     })
   }, [users, query, filterMode])
 
-  // Revenu mensuel estimé : abonnements payants (hors accès offerts) × prix
-  // mensuel de la suite (PRICING). Majorant : les carnets seuls coûtent moins.
-  const estimatedRevenue = useMemo(() => {
-    const paying = users.filter(
-      (u) =>
-        (u.sub_status === 'active' || u.sub_status === 'on_trial') &&
-        u.sub_source !== 'comp',
-    ).length
-    return paying * parseEuro(PRICES.all.monthly)
-  }, [users])
-
-  // Nouveaux comptes sur les 7 derniers jours.
-  const newThisWeek = useMemo(() => {
-    const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000
-    return users.filter((u) => new Date(u.created_at).getTime() >= weekAgo)
-      .length
-  }, [users])
+  // Calculé à chaque rendu de données (pur, testé dans adminMetrics.test.ts).
+  const insights = useMemo(() => computeInsights(activity, Date.now()), [activity])
 
   function exportCsv() {
     const header = [
@@ -247,35 +235,10 @@ export default function AdminPage({ email }: AdminPageProps) {
         </div>
       )}
 
-      {/* KPIs */}
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-        <StatCard label="Utilisateurs" value={overview?.users_total ?? 0} />
-        <StatCard
-          label="Premium"
-          value={overview?.premium ?? 0}
-          accent="text-sage-deep"
-        />
-        <StatCard
-          label="Revenu / mois"
-          value={`${estimatedRevenue.toFixed(2).replace('.', ',')} €`}
-          accent="text-terracotta-deep"
-          hint={`Estimation (payants × ${PRICES.all.monthly})`}
-        />
-        <StatCard
-          label="Accès offerts"
-          value={overview?.comp ?? 0}
-          accent="text-honey-deep"
-        />
-        <StatCard
-          label="Nouveaux (7 j)"
-          value={newThisWeek}
-          accent="text-azure-deep"
-        />
-        <StatCard label="Admins" value={overview?.admins ?? 0} />
-      </div>
+      <InsightsPanel insights={insights} />
 
       <h2 className="mt-8 font-display text-lg font-black text-espresso">
-        Activité par carnet
+        Contenu total par carnet
       </h2>
       <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard

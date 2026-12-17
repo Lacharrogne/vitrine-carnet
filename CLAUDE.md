@@ -77,7 +77,8 @@ possible, et **sans jamais mentionner un nom de modèle d'IA**.
   JSON-LD par `vite.config.ts`, avec les prix de `config.ts`) ; avis publiés
   via `src/lib/reviews.ts` (RPC `get_public_reviews`, testé).
 - **Console d'administration** : `src/components/admin/` + `src/lib/admin.ts`
-  (RPC réservées aux admins).
+  (RPC réservées aux admins) ; tableau de bord (revenu, essais, conversion,
+  actifs) calculé par `src/lib/adminMetrics.ts` (pur, testé).
 - **Prix et paiement** : `src/config.ts` (`PRICING`, seule source),
   `src/lib/subscription.ts` (liens Lemon Squeezy), `src/lib/subscriptionService.ts`.
 - **Base de données** : `supabase/migrations/` (numérotées, jamais modifiées) ;

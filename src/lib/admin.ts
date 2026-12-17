@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import type { UserActivity } from './adminMetrics'
 
 export type AdminOverview = {
   users_total: number
@@ -184,4 +185,25 @@ export async function setFeedbackPublished(id: string, published: boolean) {
 export async function setFeedbackStatus(id: string, status: FeedbackStatus) {
   const { error } = await client().from('feedback').update({ status }).eq('id', id)
   if (error) throw error
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Tableau de bord (RPC `admin_user_activity`, migration 0024)               */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Une ligne par compte pour le tableau de bord. Si la migration 0024 n'est
+ * pas appliquée, on se replie sur `admin_users` : abonnements et essais
+ * restent justes, seule l'activité (connexions, usage des carnets) manque.
+ */
+export async function listUserActivity(fallback: AdminUser[]): Promise<UserActivity[]> {
+  const { data, error } = await client().rpc('admin_user_activity')
+  if (!error) return (data as UserActivity[] | null) ?? []
+  return fallback.map((user) => ({
+    user_id: user.user_id,
+    email: user.email,
+    created_at: user.created_at,
+    sub_status: user.sub_status,
+    sub_source: user.sub_source,
+  }))
 }

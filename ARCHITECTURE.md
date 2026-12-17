@@ -118,7 +118,12 @@ Suivi technique :
 
 Fonctions RPC (SECURITY DEFINER, réservées aux admins via `is_admin()`) :
 `grant_comp_access` / `revoke_comp_access` (premium gratuit, `source='comp'`),
-`list_comp_access`, `admin_set_role`, `admin_delete_user`.
+`list_comp_access`, `admin_set_role`, `admin_delete_user`, `admin_overview`
+et `admin_users` (migration `0008`), et **`admin_user_activity`** (migration
+`0024`) : une ligne par compte avec inscription, dernière connexion,
+abonnement (statut, source, `plan`, échéance) et, par carnet, date du dernier
+ajout et nombre d'ajouts sur 7 jours — des dates et des compteurs, jamais de
+contenu. Elle alimente le tableau de bord de la console (`src/lib/adminMetrics.ts`).
 
 ## SSO entre sous-domaines
 
