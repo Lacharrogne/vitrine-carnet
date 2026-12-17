@@ -22,9 +22,6 @@ export default function FounderNote() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
       <div className="relative overflow-hidden rounded-[2rem] bg-card p-8 shadow-card ring-1 ring-bark sm:p-12">
-        <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-terracotta/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-sage/10 blur-3xl" />
-
         <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
           {/* Intention */}
           <div>

@@ -73,6 +73,9 @@ possible, et **sans jamais mentionner un nom de modèle d'IA**.
 - **Hub d'abonnement** : `src/components/hub/` (compte, abonnement, panneau
   « Aujourd'hui » via `src/lib/today.ts`, bilan « Ma semaine » via
   `src/lib/weekly.ts`, testé avec vitest : `npm run test`).
+- **Page d'accueil** : FAQ dans `src/data/faq.ts` (reprise au build en
+  JSON-LD par `vite.config.ts`, avec les prix de `config.ts`) ; avis publiés
+  via `src/lib/reviews.ts` (RPC `get_public_reviews`, testé).
 - **Console d'administration** : `src/components/admin/` + `src/lib/admin.ts`
   (RPC réservées aux admins).
 - **Prix et paiement** : `src/config.ts` (`PRICING`, seule source),

@@ -11,6 +11,7 @@ import HowItWorks from './components/HowItWorks'
 import FounderNote from './components/FounderNote'
 import Pricing from './components/Pricing'
 import Faq from './components/Faq'
+import Reviews from './components/Reviews'
 import FinalCta from './components/FinalCta'
 import Footer from './components/Footer'
 import AuthModal from './components/AuthModal'
@@ -192,6 +193,8 @@ export default function App() {
         <Reveal>
           <FounderNote />
         </Reveal>
+        {/* Se masque d'elle-même tant qu'aucun avis n'est publié. */}
+        <Reviews />
         <Reveal>
           <Pricing session={session} onOpenAuth={() => setAuthMode('signup')} />
         </Reveal>
