@@ -15,6 +15,14 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-18
 
+### Hub : plus de date de renouvellement périmée ; console plus claire (#38)
+
+- **Ce qui change** :
+  - Hub : une date de renouvellement déjà passée n'est plus affichée (« Renouvellement le 22 août 2026 » s'affichait en décembre).
+  - Console : « Actifs 7 j » devient « Connectés 7 j », et « Usage des carnets » devient « Contenu ajouté (7 j) », avec une phrase qui explique la différence (une visite ne compte pas).
+- **Pourquoi** : audit avec un compte réel.
+- **À savoir** : la date de renouvellement n'est mise à jour que si Lemon Squeezy envoie l'événement `subscription_updated` au webhook `ls-webhook`. À vérifier dans les réglages du webhook chez Lemon Squeezy (cocher `subscription_updated`, et aussi `subscription_cancelled`, `subscription_expired`, `subscription_resumed`) : sinon le statut et les dates restent figés à la création de l'abonnement.
+
 ### Audit : Échap et fond des fenêtres (#37)
 
 - **Ce qui change** : la touche Échap ferme la fenêtre de connexion et la confirmation de suppression de la console d'administration ; le fond de ces fenêtres n'est plus flouté.

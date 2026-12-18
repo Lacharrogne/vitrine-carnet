@@ -71,9 +71,11 @@ export default function HubPage({ session }: HubPageProps) {
           : 'Les Carnets'
   const isCancelled = subscription?.status === 'cancelled'
   const subEndsAt = subscription?.endsAt ? new Date(subscription.endsAt) : null
-  const subRenewsAt = subscription?.renewsAt
-    ? new Date(subscription.renewsAt)
-    : null
+  // Une date déjà passée veut dire qu'elle n'a pas été rafraîchie (événement
+  // « subscription_updated » non reçu) : on ne l'affiche pas plutôt que de
+  // montrer une échéance périmée.
+  const renewsAtDate = subscription?.renewsAt ? new Date(subscription.renewsAt) : null
+  const subRenewsAt = renewsAtDate && renewsAtDate.getTime() > Date.now() ? renewsAtDate : null
 
   return (
     <div className="paper-grain min-h-screen">
