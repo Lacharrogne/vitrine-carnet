@@ -85,7 +85,7 @@ export default function InsightsPanel({ insights }: { insights: AdminInsights })
           accent="text-bonbon-deep"
         />
         <Tile
-          label="Actifs 7 j"
+          label="Connectés 7 j"
           value={insights.active7d ?? '—'}
           hint={insights.active30d === null ? 'Migration 0024 requise' : `${insights.active30d} sur 30 jours`}
           accent="text-azure-deep"
@@ -123,7 +123,8 @@ export default function InsightsPanel({ insights }: { insights: AdminInsights })
         </div>
 
         <div className="rounded-2xl border border-bark bg-card p-5 shadow-soft">
-          <h2 className="font-display text-lg font-black text-espresso">Usage des carnets (7 j)</h2>
+          <h2 className="font-display text-lg font-black text-espresso">Contenu ajouté (7 j)</h2>
+          <p className="mt-1 text-xs font-semibold text-cacao">Qui a créé quelque chose dans chaque carnet cette semaine (une simple visite ne compte pas).</p>
           {insights.carnets === null ? (
             <p className="mt-3 text-sm font-semibold text-cacao">
               Appliquez la migration <code>0024_admin_insights.sql</code> pour voir qui utilise quel carnet.
@@ -137,7 +138,7 @@ export default function InsightsPanel({ insights }: { insights: AdminInsights })
                   <li key={key} className={`flex items-center justify-between gap-3 rounded-xl border border-bark px-4 py-3 ${label.tone}`}>
                     <span className="font-bold text-espresso">{label.name}</span>
                     <span className="text-right text-sm font-semibold text-cacao">
-                      {plural(usage.users, 'utilisateur')} · {plural(usage.items, label.unit)}
+                      {plural(usage.users, 'personne')} · {plural(usage.items, label.unit)} ajoutée{usage.items > 1 ? 's' : ''}
                     </span>
                   </li>
                 )
