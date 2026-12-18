@@ -21,6 +21,7 @@ import { computeInsights, type UserActivity } from '../../lib/adminMetrics'
 import ClientErrorsPanel from './ClientErrorsPanel'
 import FeedbackPanel from './FeedbackPanel'
 import InsightsPanel from './InsightsPanel'
+import { useEscapeKey } from '../../lib/useEscapeKey'
 
 type AdminPageProps = {
   /** E-mail de l'admin connecté (affiché dans l'en-tête). */
@@ -92,6 +93,7 @@ export default function AdminPage({ email }: AdminPageProps) {
     id: string
     email: string
   } | null>(null)
+  useEscapeKey(() => setUserToDelete(null), userToDelete !== null)
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -425,7 +427,7 @@ export default function AdminPage({ email }: AdminPageProps) {
             type="button"
             aria-label="Fermer"
             onClick={() => setUserToDelete(null)}
-            className="absolute inset-0 bg-espresso/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-espresso/40"
           />
 
           <div className="relative w-full max-w-md rounded-3xl border border-bark bg-card p-6 shadow-lift">

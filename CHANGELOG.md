@@ -13,6 +13,14 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-18
+
+### Audit : Échap et fond des fenêtres (#37)
+
+- **Ce qui change** : la touche Échap ferme la fenêtre de connexion et la confirmation de suppression de la console d'administration ; le fond de ces fenêtres n'est plus flouté.
+- **Pourquoi** : audit complet des carnets ; le flou allait contre l'identité « Pop autocollant » (pas de flou).
+- **À savoir** : nouveau hook `useEscapeKey` (`src/lib/useEscapeKey.ts`).
+
 ## 2026-12-17
 
 ### Console : un vrai tableau de bord pour piloter les abonnements (#36)
