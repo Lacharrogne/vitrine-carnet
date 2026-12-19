@@ -15,6 +15,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-19
 
+### Chloé n'a plus la tête coupée quand elle saute (#40)
+
+- **Ce qui change** : en bas de page, Chloé n'est plus coupée qu'en bas, derrière le bloc. Quand on la touche et qu'elle saute, sa tête reste entière.
+- **Pourquoi** : retour sur téléphone : pendant l'animation, le haut de sa tête était tronqué, dans les 4 carnets.
+- **À savoir** : le cadre `.chloe-peek-frame` utilise `clip-path: inset(-200% -100% 0 -100%)` au lieu de `overflow: hidden`. Le correctif est identique dans les 4 dépôts.
+
 ### Doc : événements requis du webhook Lemon Squeezy (#39)
 
 - **Ce qui change** : `ARCHITECTURE.md` liste les événements auxquels le webhook doit être abonné côté Lemon Squeezy (`subscription_created`, `_updated`, `_cancelled`, `_resumed`, `_expired`).
