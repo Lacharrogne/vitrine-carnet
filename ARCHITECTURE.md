@@ -59,6 +59,12 @@ Tables centrales (`public`) :
 - **`subscriptions`** — `user_id`, `status`, `plan`, `source`, dates
   (`renews_at`, `ends_at`), URLs portail client. Écrite par le **webhook Lemon
   Squeezy** en `service_role` (contourne la RLS) ; chacun ne lit que sa ligne.
+  Le webhook (`supabase/functions/ls-webhook`) doit être abonné, côté Lemon
+  Squeezy, à `subscription_created`, `subscription_updated`,
+  `subscription_cancelled`, `subscription_resumed` et `subscription_expired` :
+  sans `subscription_updated`, le statut et `renews_at` restent figés à la
+  création (vu en décembre 2026 : « Renouvellement le 22 août »). Les
+  événements de facture sont ignorés volontairement.
 
 Tables par carnet (extrait, recettes) :
 
