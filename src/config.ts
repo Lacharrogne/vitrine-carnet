@@ -53,9 +53,9 @@ export const CARNETS: Carnet[] = [
   {
     id: 'recettes',
     name: 'Carnet de recettes',
-    tagline: 'Votre cuisine, enfin organisée',
+    tagline: 'Recettes, repas et courses',
     description:
-      'Réunissez vos recettes, planifiez vos repas et préparez vos courses — tout dans un seul carnet, simple et chaleureux.',
+      'Rangez vos recettes, prévoyez les repas de la semaine et obtenez la liste de courses triée par rayon.',
     emoji: '🍳',
     logo: '/logo-recettes-192.webp',
     accent: 'terracotta',
@@ -71,16 +71,16 @@ export const CARNETS: Carnet[] = [
   {
     id: 'budget',
     name: 'Carnet de budget',
-    tagline: 'Votre argent, enfin clair',
+    tagline: 'Comptes, budgets et épargne',
     description:
-      'La puissance d’un tableur, sans la complexité d’Excel. Suivez revenus, dépenses, budgets et épargne, et sachez toujours où vous en êtes.',
+      'Notez vos dépenses, fixez un budget par catégorie et voyez ce qu’il vous reste jusqu’à la fin du mois.',
     emoji: '🪙',
     logo: '/logo-budget-192.webp',
     accent: 'sage',
     status: 'live',
     highlights: [
       'Score de santé financière',
-      'Budgets & alertes en douceur',
+      'Budgets et alertes par catégorie',
       'Épargne, objectifs & patrimoine',
     ],
     url: 'https://budget.lescarnets.app/',
@@ -89,9 +89,9 @@ export const CARNETS: Carnet[] = [
   {
     id: 'sport',
     name: 'Carnet de sport',
-    tagline: 'Votre forme, enfin suivie',
+    tagline: 'Séances et progrès',
     description:
-      'Planifiez vos séances, suivez vos progrès et gardez le rythme. Un carnet d’entraînement clair qui vous motive sans vous juger.',
+      'Notez vos séances, retrouvez les charges de la dernière fois et regardez vos records monter.',
     emoji: '🏃',
     logo: '/logo-sport-192.webp',
     accent: 'azure',
@@ -99,7 +99,7 @@ export const CARNETS: Carnet[] = [
     highlights: [
       'Séances & programmes',
       'Suivi des progrès',
-      'Objectifs motivants',
+      'Objectif de séances par semaine',
     ],
     url: 'https://sport.lescarnets.app/',
     signupUrl: 'https://sport.lescarnets.app/auth',

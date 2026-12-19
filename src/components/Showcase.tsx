@@ -7,7 +7,7 @@ const SHOTS = [
     alt: 'Aperçu du Carnet de recettes',
     url: 'recettes.lescarnets.app',
     name: 'Carnet de recettes',
-    tagline: 'Vos recettes de famille, le planning et les courses au même endroit.',
+    tagline: 'Les recettes, le planning de la semaine et la liste de courses.',
     accent: 'text-terracotta-deep',
   },
   {
@@ -15,7 +15,7 @@ const SHOTS = [
     alt: 'Aperçu du Carnet de budget',
     url: 'budget.lescarnets.app',
     name: 'Carnet de budget',
-    tagline: 'Un vrai cockpit financier : comptes, budgets, épargne et objectifs.',
+    tagline: 'Le tableau de bord : soldes, budgets du mois et objectifs d’épargne.',
     accent: 'text-sage-deep',
   },
   {
@@ -23,7 +23,7 @@ const SHOTS = [
     alt: 'Aperçu du Carnet de sport',
     url: 'sport.lescarnets.app',
     name: 'Carnet de sport',
-    tagline: 'Vos séances, votre progression et vos objectifs, dans un carnet qui motive.',
+    tagline: 'Le journal des séances, les records et la progression semaine après semaine.',
     accent: 'text-azure-deep',
   },
 ]
@@ -35,8 +35,8 @@ export default function Showcase() {
         <SectionHeader
           centered
           eyebrow="Un aperçu"
-          title="Beau, clair, et prêt à l'emploi"
-          subtitle="Le même soin dans chaque carnet — une interface douce et lisible, pensée pour que tout soit à portée de main."
+          title="À quoi ça ressemble"
+          subtitle="Des captures des carnets, tels que vous les verrez en ouvrant votre compte."
         />
 
         <div className="mx-auto mt-9 max-w-4xl space-y-12">

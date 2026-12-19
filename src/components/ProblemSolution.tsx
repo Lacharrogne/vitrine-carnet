@@ -5,25 +5,25 @@ const PAIN_POINTS = [
     emoji: '😵‍💫',
     title: 'Tout est éparpillé',
     description:
-      "Des notes par-ci, une appli par-là, un tableur quelque part… et au final, plus rien sous la main au bon moment.",
+      'La recette du gratin dans une capture d’écran, le budget dans un tableur, le programme de muscu dans les notes du téléphone.',
   },
   {
     emoji: '🧾',
     title: "L'argent qui file",
     description:
-      "Les dépenses s'enchaînent et, à la fin du mois, on se demande encore où est passé le reste.",
+      'Le 20 du mois, le compte est déjà juste et on ne sait pas trop où est passé l’argent.',
   },
   {
     emoji: '🍳',
-    title: 'La charge mentale du quotidien',
+    title: 'Qu’est-ce qu’on mange ce soir ?',
     description:
-      'Les repas, les courses, les petites tâches à ne pas oublier : tout repose sur la même tête, la vôtre.',
+      'La même question tous les soirs, et la liste de courses oubliée sur la table de la cuisine.',
   },
   {
     emoji: '🎯',
-    title: 'De bonnes intentions, sans suivi',
+    title: 'Le sport qui s’arrête',
     description:
-      'On se promet de bouger, de mieux s’organiser… puis le quotidien reprend le dessus et les objectifs s’oublient.',
+      'Trois semaines de motivation, puis plus rien. Sans rien noter, on ne voit pas qu’on progresse.',
   },
 ]
 
@@ -33,8 +33,8 @@ export default function ProblemSolution() {
       <SectionHeader
         centered
         eyebrow="Vous vous reconnaissez ?"
-        title="Le quotidien mérite mieux qu'un tableur"
-        subtitle="Ces petits tracas du quotidien, Les Carnets les apaisent, un carnet à la fois."
+        title="Des petits tracas qu’on connaît tous"
+        subtitle="Les Carnets sont nés de ces situations-là."
       />
 
       <div className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
@@ -58,12 +58,12 @@ export default function ProblemSolution() {
 
       <div className="mt-6 overflow-hidden rounded-card bg-terracotta-soft p-6 shadow-card">
         <p className="font-display text-xl font-bold text-terracotta-deep">
-          ✨ Un esprit, plusieurs carnets.
+          Un carnet par sujet, un seul compte.
         </p>
         <p className="mt-2 max-w-3xl leading-7 text-cacao/80">
-          Le même soin, le même calme, appliqués à votre cuisine, votre argent
-          et votre forme. Chaque carnet sa couleur, tous la même promesse :
-          simple, chaleureux et toujours prêt quand vous en avez besoin.
+          Chaque carnet s’occupe d’une chose : la cuisine, l’argent ou le
+          sport. Ils partagent le même compte et le même abonnement, et vous
+          passez de l’un à l’autre sans vous reconnecter.
         </p>
       </div>
     </section>

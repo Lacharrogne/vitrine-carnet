@@ -13,7 +13,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Qu’est-ce que Les Carnets ?',
     answer:
-      'Une famille de trois applications pour le quotidien : le Carnet de recettes (recettes, planning des repas, liste de courses), le Carnet de budget (comptes, enveloppes, objectifs d’épargne) et le Carnet de sport (séances, planning, progression). Elles partagent le même esprit simple et chaleureux.',
+      'Une famille de trois applications pour le quotidien : le Carnet de recettes (recettes, planning des repas, liste de courses), le Carnet de budget (comptes, enveloppes, objectifs d’épargne) et le Carnet de sport (séances, planning, progression). Un seul compte suffit pour les trois.',
   },
   {
     question: 'Faut-il un compte par carnet ?',

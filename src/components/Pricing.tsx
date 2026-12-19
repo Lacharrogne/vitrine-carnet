@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Sparkles } from 'lucide-react'
+import { Check } from 'lucide-react'
 import type { Session } from '@supabase/supabase-js'
 
 import { PRICING } from '../config'
@@ -70,8 +70,8 @@ export default function Pricing({ session, onOpenAuth }: PricingProps) {
             </h2>
             <p className="mx-auto mt-3 max-w-lg text-base leading-7 text-hazel">
               Votre abonnement débloque tous les carnets. Vous pouvez le gérer
-              (changer de carte, résilier) à tout moment depuis votre espace
-              client — résiliable sans engagement.
+              (changer de carte, résilier) quand vous voulez depuis votre
+              espace client. Il n’y a pas d’engagement.
             </p>
 
             {portalUrl ? (
@@ -80,7 +80,7 @@ export default function Pricing({ session, onOpenAuth }: PricingProps) {
               </Button>
             ) : (
               <p className="mt-7 text-sm font-semibold text-hazel">
-                Accès offert — rien à gérer. Bonne dégustation !
+                Votre accès est offert, il n’y a rien à gérer.
               </p>
             )}
           </div>
@@ -95,8 +95,8 @@ export default function Pricing({ session, onOpenAuth }: PricingProps) {
         <SectionHeader
           centered
           eyebrow="Offres & tarifs"
-          title="Essayez librement, abonnez-vous si vous adorez"
-          subtitle={`${PRICING.trialDays} jours d'essai gratuit avec toutes les fonctionnalités, sans carte bancaire. Ensuite, un abonnement simple qui débloque tout — le même principe pour chaque carnet.`}
+          title="Essayez d’abord, payez si ça vous sert"
+          subtitle={`${PRICING.trialDays} jours d'essai gratuit avec toutes les fonctionnalités, sans carte bancaire. Ensuite, un abonnement au mois ou à l’année, pour un carnet ou pour les trois.`}
         />
 
         {/* Bascule mensuel / annuel */}
@@ -167,8 +167,8 @@ export default function Pricing({ session, onOpenAuth }: PricingProps) {
             </div>
 
             <p className="mt-3 text-sm leading-6 text-cacao/80">
-              Toutes les fonctionnalités, sans carte bancaire. Vous décidez à la
-              fin de l'essai — sans aucune mauvaise surprise.
+              Toutes les fonctionnalités, sans carte bancaire. À la fin de
+              l'essai, rien n’est prélevé tant que vous ne vous abonnez pas.
             </p>
 
             <ul className="mt-6 space-y-3">
@@ -209,9 +209,6 @@ export default function Pricing({ session, onOpenAuth }: PricingProps) {
 
           {/* Abonnement */}
           <div className="relative flex flex-col overflow-hidden rounded-[2rem] bg-espresso p-6 text-white shadow-lift ring-1 ring-espresso sm:p-8">
-            <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-terracotta/30 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-honey/20 blur-3xl" />
-
             <div className="relative flex flex-1 flex-col">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
@@ -227,7 +224,6 @@ export default function Pricing({ session, onOpenAuth }: PricingProps) {
                 </div>
 
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-honey px-3 py-1.5 text-xs font-black text-espresso">
-                  <Sparkles className="h-3.5 w-3.5" />
                   Tout inclus
                 </span>
               </div>

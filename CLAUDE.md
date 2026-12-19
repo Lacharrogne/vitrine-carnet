@@ -55,6 +55,13 @@ possible, et **sans jamais mentionner un nom de modèle d'IA**.
 - **Identité « Pop autocollant »** : couleurs, polices et ombres passent par
   les jetons de `src/index.css` (couleur propre : `bonbon`). Texte coloré sur
   fond clair = variantes `-deep`. Pas de dégradé ni de halo flou.
+- **Textes sans « effet IA »** : phrases concrètes qui disent ce que fait
+  l'appli. Pas de tiret long « — » dans les textes (virgule, deux-points,
+  point ou parenthèses ; « — » reste admis seul pour une case vide). Pas de
+  formules creuses (« en toute sérénité », « sans prise de tête », « en un
+  clic », « la puissance de… sans la complexité », « enfin », « le même
+  soin », « pensé pour… pas pour… », « transformer votre… »). Pas d'emoji
+  ✨ ni d'icône `Sparkles` pour décorer un titre ou un bouton.
 - **Aucun dialogue natif** : zéro `window.confirm` / `prompt` / `alert`.
 - **Grilles mobiles** : colonnes définies (`grid-cols-1`…), jamais un `grid` nu.
 - **PWA** : `beforeinstallprompt` se capte au chargement du module

@@ -195,7 +195,7 @@ function ConfidentialiteBody() {
           </li>
           <li>
             <strong>Abonnement</strong> : statut, formule, dates de
-            renouvellement (les données de paiement — carte bancaire — ne
+            renouvellement (les données de paiement, comme la carte bancaire, ne
             transitent jamais par nous : elles sont traitées par Lemon Squeezy).
           </li>
           <li>
@@ -213,15 +213,15 @@ function ConfidentialiteBody() {
       <Section title="3. Finalités et base légale">
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
-            Fournir et sécuriser le Service, gérer votre compte —{' '}
+            Fournir et sécuriser le Service, gérer votre compte :{' '}
             <em>exécution du contrat</em>.
           </li>
           <li>
-            Gérer l'abonnement et la facturation —{' '}
+            Gérer l'abonnement et la facturation :{' '}
             <em>exécution du contrat et obligation légale</em>.
           </li>
           <li>
-            Répondre à vos demandes de support —{' '}
+            Répondre à vos demandes de support :{' '}
             <em>intérêt légitime</em>.
           </li>
         </ul>
@@ -235,7 +235,7 @@ function ConfidentialiteBody() {
         <p>Nous faisons appel à des prestataires techniques :</p>
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
-            <strong>Supabase</strong> (base de données et authentification) —
+            <strong>Supabase</strong> (base de données et authentification) :
             stockage de vos données de compte et de vos carnets.
           </li>
           <li>
@@ -326,15 +326,15 @@ function MentionsBody() {
 
       <Section title="Hébergement du site et des applications">
         <p>
-          <strong>Vercel Inc.</strong> — 340 S Lemon Ave #4133, Walnut, CA
-          91789, États-Unis — vercel.com
+          <strong>Vercel Inc.</strong>, 340 S Lemon Ave #4133, Walnut, CA
+          91789, États-Unis (vercel.com)
         </p>
       </Section>
 
       <Section title="Hébergement des données">
         <p>
-          <strong>Supabase, Inc.</strong> — base de données et authentification
-          — supabase.com. Région d'hébergement des données :{' '}
+          <strong>Supabase, Inc.</strong> (supabase.com), base de données et
+          authentification. Région d'hébergement des données :{' '}
           <Todo>ex. Europe (UE)</Todo>.
         </p>
       </Section>
@@ -342,8 +342,8 @@ function MentionsBody() {
       <Section title="Paiement">
         <p>
           Le paiement et la facturation sont opérés par{' '}
-          <strong>Lemon Squeezy, LLC</strong> (Merchant of Record) —
-          lemonsqueezy.com. Lemon Squeezy émet les factures et gère la TVA au
+          <strong>Lemon Squeezy, LLC</strong> (Merchant of Record,
+          lemonsqueezy.com). Lemon Squeezy émet les factures et gère la TVA au
           nom de l'éditeur.
         </p>
       </Section>

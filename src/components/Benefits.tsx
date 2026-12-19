@@ -5,25 +5,25 @@ const BENEFITS = [
     icon: KeyRound,
     title: 'Un seul compte',
     description:
-      'Connectez-vous une fois : vous êtes chez vous dans tous les carnets, sans jamais ressaisir vos identifiants.',
+      'Connectez-vous une fois, puis passez d’un carnet à l’autre sans retaper votre mot de passe.',
   },
   {
     icon: CreditCard,
     title: 'Un seul abonnement',
     description:
-      'Un abonnement débloque tous les carnets — pas besoin de payer chaque application séparément.',
+      'L’abonnement suite ouvre tous les carnets. Pas besoin de payer chaque appli séparément.',
   },
   {
     icon: RefreshCw,
     title: 'Tout synchronisé',
     description:
-      'Vos données réunies et toujours à jour, sur téléphone comme sur ordinateur, sans rien installer.',
+      'Ce que vous notez sur le téléphone est là sur l’ordinateur, et inversement.',
   },
   {
     icon: PlusCircle,
-    title: 'La suite s’agrandit',
+    title: 'Les prochains inclus',
     description:
-      'De nouveaux carnets arrivent et rejoignent votre abonnement, sans rien changer pour vous.',
+      'Quand un nouveau carnet sort, il est compris dans l’abonnement suite, sans supplément.',
   },
 ]
 
@@ -32,9 +32,6 @@ export default function Benefits() {
     <section className="relative overflow-hidden">
       <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
         <div className="relative overflow-hidden rounded-[2rem] bg-espresso px-6 py-10 shadow-lift sm:rounded-[2.5rem] sm:px-10 sm:py-14">
-          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-terracotta/25 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-azure/15 blur-3xl" />
-
           <div className="relative">
             <p className="text-sm font-bold uppercase tracking-[0.12em] text-honey">
               L’avantage de la suite

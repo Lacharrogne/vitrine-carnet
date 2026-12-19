@@ -5,19 +5,19 @@ const STEPS = [
     number: '1',
     title: 'Choisissez votre carnet',
     description:
-      'Recettes, budget ou sport : commencez par le pan de votre vie qui en a le plus besoin.',
+      'Recettes, budget ou sport : commencez par ce qui vous embête le plus en ce moment.',
   },
   {
     number: '2',
     title: 'Créez votre compte',
     description:
-      'Gratuit et en quelques secondes. Vous êtes prêt à noter votre première chose.',
+      'Un email et un mot de passe, sans carte bancaire. L’essai gratuit démarre tout de suite.',
   },
   {
     number: '3',
-    title: 'Reprenez le contrôle',
+    title: 'Notez au fil des jours',
     description:
-      'Au quotidien et en douceur, retrouvez de la clarté — un carnet aujourd’hui, les autres quand vous voulez.',
+      'Une recette, une dépense, une séance. Au bout d’une semaine, le carnet commence à vous rendre service.',
   },
 ]
 
@@ -28,7 +28,7 @@ export default function HowItWorks() {
         <SectionHeader
           centered
           eyebrowClassName="text-sage-deep"
-          eyebrow="En trois temps"
+          eyebrow="En pratique"
           title="Comment ça marche"
         />
 

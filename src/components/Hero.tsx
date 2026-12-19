@@ -1,4 +1,4 @@
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 import { CARNETS } from '../config'
 import Button from './Button'
@@ -28,8 +28,7 @@ export default function Hero() {
           {/* ── Texte ── */}
           <div className="reveal flex flex-col">
             <span className="flex w-fit -rotate-2 items-center gap-2 rounded-full bg-honey px-4 py-2 text-sm font-extrabold text-espresso shadow-sm">
-              <Sparkles className="h-4 w-4" />
-              L’écosystème « Carnet »
+              Recettes · Budget · Sport
             </span>
 
             <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] text-espresso sm:text-5xl lg:text-[4rem]">
@@ -42,10 +41,9 @@ export default function Hero() {
             </h1>
 
             <p className="mt-5 max-w-xl text-lg leading-8 text-cacao/80">
-              Vos recettes, votre argent, votre forme : une famille
-              d’applications claires et chaleureuses, pensées avec le même soin.
-              Choisissez le carnet dont vous avez besoin — ils parlent tous la
-              même langue.
+              Trois applis pour ranger vos recettes, suivre vos dépenses et
+              noter vos séances de sport. Un seul compte pour les trois, et
+              vous commencez par celle qui vous sert.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -93,7 +91,6 @@ export default function Hero() {
             <ChloeBust className="absolute left-8 top-0 h-44 w-auto" />
 
             <div className="absolute -right-3 top-28 z-20 flex rotate-3 items-center gap-1.5 rounded-full bg-espresso px-3 py-1.5 shadow-lift">
-              <Sparkles className="h-3 w-3 text-honey" />
               <span className="text-xs font-black text-white">3 carnets</span>
             </div>
 
@@ -148,11 +145,11 @@ export default function Hero() {
               {/* Pied mockup */}
               <div className="mt-3 rounded-xl bg-honey p-3 shadow-xs">
                 <p className="mb-2 text-xs font-bold text-espresso">
-                  ✨ Essai gratuit, sans carte
+                  Essai gratuit, sans carte
                 </p>
                 <p className="text-xs leading-5 text-cacao">
-                  Testez chaque carnet librement, puis gardez seulement celui
-                  qui vous ressemble.
+                  14 jours pour tester. Ensuite, vous gardez le carnet que
+                  vous utilisez vraiment.
                 </p>
               </div>
             </div>

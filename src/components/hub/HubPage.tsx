@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, Check, Lock, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, Lock } from 'lucide-react'
 import type { Session } from '@supabase/supabase-js'
 
 import { BRAND, CARNETS, PRICING } from '../../config'
@@ -118,7 +118,7 @@ export default function HubPage({ session }: HubPageProps) {
               : ownsSingle
                 ? 'Vous avez débloqué un carnet. Ajoutez-en ou passez à l’offre complète.'
                 : trialActive
-                  ? `Essai gratuit en cours — ${trialDaysLeft} jour${
+                  ? `Essai gratuit en cours : ${trialDaysLeft} jour${
                       trialDaysLeft > 1 ? 's' : ''
                     } restant${trialDaysLeft > 1 ? 's' : ''}, tous les carnets inclus.`
                   : 'Votre essai est terminé. Choisissez un carnet, ou débloquez tout.'}
@@ -132,7 +132,7 @@ export default function HubPage({ session }: HubPageProps) {
 
               {isCancelled && subEndsAt ? (
                 <span className="rounded-full bg-honey-soft px-3 py-1.5 text-xs font-black text-honey-deep">
-                  Résilié — accès jusqu’au {formatDate(subEndsAt)}
+                  Résilié, accès jusqu’au {formatDate(subEndsAt)}
                 </span>
               ) : subRenewsAt ? (
                 <span className="text-xs font-bold text-hazel">
@@ -218,15 +218,14 @@ export default function HubPage({ session }: HubPageProps) {
             <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-honey px-3 py-1.5 text-xs font-black text-espresso">
-                  <Sparkles className="h-3.5 w-3.5" />
                   Meilleure offre
                 </span>
                 <h2 className="mt-3 font-display text-2xl font-black sm:text-3xl">
-                  Tout débloquer — Les Carnets
+                  Les trois carnets
                 </h2>
                 <p className="mt-2 max-w-xl text-sm leading-6 text-cream-100/80">
-                  Les trois carnets réunis. À partir de 2 carnets, c’est déjà
-                  moins cher que deux abonnements séparés — et le 3ᵉ est offert.
+                  Dès 2 carnets, l’offre complète coûte moins cher que deux
+                  abonnements séparés, et le 3ᵉ est compris.
                 </p>
               </div>
 
@@ -360,9 +359,8 @@ export default function HubPage({ session }: HubPageProps) {
             </p>
             <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-cacao">
               Deux carnets à l’unité coûtent{' '}
-              {formatEuro(parseEuro(PRICES.single.monthly) * 2)} — l’offre complète est à{' '}
-              {PRICES.all.monthly}/mois et débloque les trois. Passez au global,
-              c’est tout bénéfice.
+              {formatEuro(parseEuro(PRICES.single.monthly) * 2)}. L’offre complète
+              est à {PRICES.all.monthly}/mois et ouvre les trois.
             </p>
             <a
               href={allCheckout || undefined}
