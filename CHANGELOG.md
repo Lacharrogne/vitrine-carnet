@@ -13,6 +13,14 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-19
+
+### Doc : événements requis du webhook Lemon Squeezy (#39)
+
+- **Ce qui change** : `ARCHITECTURE.md` liste les événements auxquels le webhook doit être abonné côté Lemon Squeezy (`subscription_created`, `_updated`, `_cancelled`, `_resumed`, `_expired`).
+- **Pourquoi** : la date de renouvellement de l'abonnement était restée figée au 22 août faute d'événement `subscription_updated` ; le réglage a été corrigé chez Lemon Squeezy le 2026-12-19.
+- **À savoir** : les lignes déjà en base ne se corrigent qu'au prochain événement de chaque abonnement (prochain paiement, résiliation…). En attendant, le Hub masque une date passée.
+
 ## 2026-12-18
 
 ### Hub : plus de date de renouvellement périmée ; console plus claire (#38)
