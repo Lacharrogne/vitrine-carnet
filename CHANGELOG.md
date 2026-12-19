@@ -15,6 +15,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-19
 
+### Captures d'écran des trois carnets refaites (#42)
+
+- **Ce qui change** : les images de la section d'aperçu (`public/shot-{budget,recettes,sport}` en 1440, 960 et 480 px) montrent les textes actuels des carnets.
+- **Pourquoi** : les anciennes captures affichaient des phrases réécrites depuis (« Une vue calme et complète », « Suivi sportif & motivation »…).
+- **À savoir** : méthode, sans jamais capturer un vrai compte. Budget : mode démo (`sessionStorage` `budget-demo-mode`=`1`, `localStorage` `cb-tour-done`=`1`). Sport : démo hors connexion, en fermant « Tes premiers pas » et le rappel du jour. Recettes n'a pas de démo : Supabase est simulé dans Playwright (faux compte « Camille », abonnement actif, six recettes d'exemple), bandeau d'essai fermé. Partout : Chloé et le bandeau « Mode démo » masqués, fenêtre 1280×960 à l'échelle 1,5, puis WebP qualité 82.
+
 ### Textes réécrits pour ne plus faire « généré par IA » (#41)
 
 - **Ce qui change** : les textes sont plus concrets et décrivent ce que fait l'appli. Les tirets longs « — » sont remplacés par une ponctuation normale, et les formules creuses (« en toute sérénité », « sans prise de tête », « en un clic », « la puissance d'un tableur… », « le même soin ») sont retirées. Les halos flous décoratifs restés dans le code sont supprimés. Zones touchées : Toute la page d'accueil (accroche, problèmes, carnets, points communs, avantages, aperçu, étapes, mot de l'équipe, appel final), tarifs, Hub, descriptions des carnets dans `config.ts`, FAQ et balises de partage. Les icônes `Sparkles` sont retirées.
