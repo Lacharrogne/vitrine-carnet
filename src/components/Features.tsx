@@ -29,44 +29,44 @@ const FEATURES: Feature[] = [
   {
     icon: Feather,
     tone: 'terracotta',
-    title: 'Simple, jamais intimidant',
+    title: 'Prise en main rapide',
     description:
-      "Toute la puissance d'un tableur, sans la complexité. Chaque carnet va à l'essentiel et se prend en main en quelques minutes.",
+      'Rien à paramétrer avant de commencer. Votre première recette, dépense ou séance est notée en moins d’une minute.',
   },
   {
     icon: HeartHandshake,
     tone: 'sage',
-    title: 'Clair et rassurant',
+    title: 'Un ton qui ne juge pas',
     description:
-      'Vous savez toujours où vous en êtes. Un ton bienveillant, jamais culpabilisant, qui vous accompagne plutôt que de vous juger.',
+      'Un budget dépassé ou une semaine sans sport, ça arrive. Le carnet vous le signale simplement, sans faire la morale.',
   },
   {
     icon: Palette,
     tone: 'honey',
-    title: 'Beau au quotidien',
+    title: 'Agréable à ouvrir',
     description:
-      "Un design premium aux airs de papier chaleureux. Des outils qu'on a vraiment plaisir à ouvrir, jour après jour.",
+      'Des couleurs franches, Chloé la mascotte et quelques animations, qu’on peut couper dans les réglages si on préfère.',
   },
   {
     icon: LayoutGrid,
     tone: 'azure',
-    title: 'Tout réuni',
+    title: 'Au même endroit',
     description:
-      "Fini les notes, tableurs et applis éparpillés. Vos recettes, votre argent, votre sport : chacun a enfin sa place.",
+      'Vos recettes, vos comptes et vos séances ne traînent plus dans cinq applis et deux tableurs.',
   },
   {
     icon: Smartphone,
     tone: 'terracotta',
-    title: 'Pensé pour le mobile',
+    title: 'Fait pour le téléphone',
     description:
-      "Des applications web qui s'utilisent aussi bien sur téléphone que sur ordinateur, sans rien à installer.",
+      'Ça s’ouvre dans le navigateur et ça s’ajoute à l’écran d’accueil si vous voulez. Ça marche aussi sur ordinateur.',
   },
   {
     icon: ShieldCheck,
     tone: 'sage',
     title: 'Vos données privées',
     description:
-      "Vos informations restent les vôtres : sécurisées, sans publicité et jamais revendues. C'est notre engagement.",
+      'Pas de publicité et aucune revente. Vos données servent à faire marcher votre carnet, et à rien d’autre.',
   },
 ]
 
@@ -77,8 +77,8 @@ export default function Features() {
         <SectionHeader
           centered
           eyebrow="Pourquoi Les Carnets"
-          title="Le même soin, dans chaque carnet"
-          subtitle="Recettes, budget ou sport : tous nos carnets partagent le même esprit. Pensés pour durer, pas pour impressionner."
+          title="Ce que les carnets ont en commun"
+          subtitle="Recettes, budget ou sport, on y retrouve les mêmes principes."
         />
 
         <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

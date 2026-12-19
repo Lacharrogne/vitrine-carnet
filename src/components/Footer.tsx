@@ -1,10 +1,10 @@
-import { Heart, Leaf, ShieldCheck } from 'lucide-react'
+import { Leaf, ShieldCheck, UserRound } from 'lucide-react'
 
 import { BRAND, CARNETS, LINKS } from '../config'
 import ChloePeek from './playful/ChloePeek'
 
 const TRUST_SIGNALS = [
-  { icon: Heart, label: 'Fait avec soin' },
+  { icon: UserRound, label: 'Un seul compte pour tout' },
   { icon: ShieldCheck, label: 'Sans publicité' },
   { icon: Leaf, label: '14 jours d’essai gratuit' },
 ]
@@ -56,9 +56,8 @@ export default function Footer() {
           </div>
 
           <p className="mt-5 max-w-sm text-sm leading-6 text-cacao/80">
-            L'écosystème de carnets qui met de l'ordre dans votre quotidien —
-            recettes, argent, forme — avec le même soin, le même calme, à chaque
-            page.
+            Trois carnets pour la cuisine, l’argent et le sport. Un compte,
+            un abonnement, et vous passez de l’un à l’autre.
           </p>
 
           <ul className="mt-6 space-y-2">
@@ -156,7 +155,7 @@ export default function Footer() {
 
       <div className="border-t border-bark/70">
         <p className="mx-auto max-w-6xl px-6 py-4 text-sm text-hazel">
-          © {YEAR} — {BRAND.name}
+          © {YEAR} {BRAND.name}
         </p>
       </div>
     </footer>

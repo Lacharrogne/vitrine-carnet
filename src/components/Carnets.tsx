@@ -61,8 +61,8 @@ export default function Carnets() {
         <SectionHeader
           centered
           eyebrow="L'écosystème"
-          title="Une famille de carnets, un même esprit"
-          subtitle="Chaque carnet est pensé pour un pan de votre vie. Le même soin, la même clarté, le même calme — choisissez celui dont vous avez besoin aujourd'hui."
+          title="Trois carnets, un seul compte"
+          subtitle="Prenez celui dont vous avez besoin aujourd’hui. Les autres restent là si l’envie vient."
         />
 
         <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -75,10 +75,6 @@ export default function Carnets() {
                 key={carnet.id}
                 className={`group relative flex flex-col overflow-hidden rounded-card bg-card p-6 shadow-card ring-1 transition duration-300 hover:-translate-y-1 hover:shadow-lift ${accent.ring}`}
               >
-                <div
-                  className={`pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full blur-3xl ${accent.glow}`}
-                />
-
                 <div className="relative flex items-center justify-between gap-3">
                   <img
                     src={carnet.logo}

@@ -1,10 +1,10 @@
-import { Heart, Shield, Sparkles } from 'lucide-react'
+import { Heart, Shield, Unlock } from 'lucide-react'
 
 const PROMISES = [
   {
     icon: Heart,
-    title: 'Fait maison, avec soin',
-    text: "Des applis qu'on utilise nous-mêmes, au quotidien — pensées pour durer, pas pour impressionner.",
+    title: 'Utilisé à la maison',
+    text: 'On s’en sert tous les jours. Quand quelque chose nous agace, on le corrige.',
   },
   {
     icon: Shield,
@@ -12,9 +12,9 @@ const PROMISES = [
     text: 'Pas de publicité, pas de revente de données. Vos recettes et vos comptes n’appartiennent qu’à vous.',
   },
   {
-    icon: Sparkles,
-    title: 'Simple, sans engagement',
-    text: 'Essai gratuit sans carte bancaire, résiliable à tout moment. Vous gardez la main.',
+    icon: Unlock,
+    title: 'Sans engagement',
+    text: 'Essai gratuit sans carte bancaire. L’abonnement se résilie depuis votre espace, quand vous voulez.',
   },
 ]
 
@@ -35,11 +35,11 @@ export default function FounderNote() {
             </h2>
 
             <p className="mt-4 text-lg leading-8 text-cacao/80">
-              «&nbsp;Les Carnets, c’est parti d’un besoin tout simple : arrêter
-              de chercher nos recettes partout, y voir clair dans nos dépenses,
-              garder le rythme côté sport. On a voulu des applis douces, sans
-              publicité, qui respectent vos données — celles qu’on a envie
-              d’utiliser soi-même, en famille.&nbsp;»
+              «&nbsp;Au départ, on voulait juste retrouver nos recettes sans
+              fouiller dans les captures d’écran. Puis il y a eu le budget,
+              puis le carnet de sport pour noter les charges à la salle. On
+              s’en sert tous les jours, et on les améliore à partir de ce qui
+              nous gêne et de vos retours.&nbsp;»
             </p>
 
             <p className="mt-5 font-hand text-3xl text-terracotta-deep">
